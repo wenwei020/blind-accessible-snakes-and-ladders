@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://wenwei020.github.io/blind-accessible-snakes-and-ladders/sitemap.xml

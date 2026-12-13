@@ -1,0 +1,3316 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>典藏双人蛇棋 - 无障碍实木桌游版</title>
+  <meta name="description" content="Blind-accessible, screen-reader-friendly Snakes & Ladders wooden tabletop game in 16 languages with real acoustic sound effects, fair dice & equalizing turns, keyboard play (NVDA/JAWS/VoiceOver), and 100% offline single-file HTML support. Created by V60^&845.">
+  <meta name="keywords" content="blind accessible game, screen reader game, snakes and ladders, chutes and ladders, NVDA, JAWS, VoiceOver, audio board game, offline HTML5 game, 盲人蛇棋, 无障碍游戏, 读屏游戏, V60^&845">
+  <meta name="author" content="V60^&845">
+  <link rel="canonical" href="https://wenwei020.github.io/blind-accessible-snakes-and-ladders/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Blind-Accessible Snakes &amp; Ladders (16 Languages | Offline &amp; Web)">
+  <meta property="og:description" content="Screen-reader accessible Snakes &amp; Ladders tabletop game for blind &amp; sighted players. 16 languages, real acoustic audio, fair dice, single-file offline HTML &amp; instant web play. Built by blind Chinese creator V60^&amp;845.">
+  <meta property="og:url" content="https://wenwei020.github.io/blind-accessible-snakes-and-ladders/">
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoGame",
+    "name": "Blind-Accessible Snakes & Ladders (典藏双人蛇棋 - 无障碍实木桌游版)",
+    "alternateName": [
+      "无障碍双人蛇棋",
+      "Доступные змеи и лестницы для незрячих",
+      "Barrierefreies Schlangen und Leitern",
+      "Serpents et Échelles Accessible",
+      "Serpentes e Escadas Acessível",
+      "Serpientes y Escaleras Accesible",
+      "視覚障害者向けアクセシブル蛇と梯子ゲーム",
+      "시각장애인용 접근성 뱀 사다리 보드게임",
+      "Προσβάσιμο Φιδάκι για Τυφλούς",
+      "दृष्टिबाधित सुलभ साँप और सीढ़ी",
+      "Cờ Rắn Leo Thang Trợ Năng",
+      "เกมงูไต่บันไดเพื่อผู้พิการทางสายตา",
+      "لعبة السلم والثعبان المتاحة للمكفوفين",
+      "Görme Engelliler İçin Erişilebilir Yılan ve Merdiven",
+      "Toegankelijk Slangen en Ladders voor Blinden"
+    ],
+    "description": "Blind-accessible, screen-reader-friendly Snakes & Ladders wooden tabletop game in 16 languages with real acoustic sound effects, fair dice & equalizing turns, keyboard play (NVDA/JAWS/VoiceOver), and 100% offline single-file HTML support.",
+    "url": "https://wenwei020.github.io/blind-accessible-snakes-and-ladders/",
+    "downloadUrl": "https://github.com/wenwei020/blind-accessible-snakes-and-ladders/releases/latest",
+    "codeRepository": "https://github.com/wenwei020/blind-accessible-snakes-and-ladders",
+    "genre": ["Board Game", "Tabletop Game", "Accessible Game", "Audio Game"],
+    "playMode": ["SinglePlayer", "CoOp", "MultiPlayer"],
+    "gamePlatform": ["Web Browser", "Offline HTML5"],
+    "inLanguage": ["zh-CN", "en", "ru", "de", "fr", "pt", "es", "ja", "ko", "el", "hi", "vi", "th", "ar", "tr", "nl"],
+    "accessibilityFeature": ["screenReaderFriendly", "keyboardNavigation", "highContrastDisplay", "ariaLiveRegions", "audioFeedback", "localizedInterface"],
+    "accessibilityControl": ["fullKeyboardControl", "fullMouseControl", "fullTouchControl"],
+    "accessibilityHazard": "none",
+    "isAccessibleForFree": true,
+    "license": "https://www.gnu.org/licenses/gpl-3.0.en.html",
+    "author": {
+      "@type": "Person",
+      "name": "V60^&845",
+      "description": "Blind Chinese massage therapist, pour-over coffee and Hi-Fi audio enthusiast"
+    }
+  }
+  </script>
+  <style>
+    :root {
+      --walnut-deep: #1a100a;
+      --walnut-dark: #2b1a10;
+      --walnut-mid: #472b1b;
+      --walnut-warm: #623b24;
+      --walnut-edge: #7c4d30;
+      --brass: #d4a84f;
+      --brass-bright: #ecc774;
+      --brass-dark: #936b24;
+      --ivory: #f8f1e2;
+      --ivory-alt: #ede1c9;
+      --parchment: #f4ebd7;
+      --ink: #241811;
+      --ink-soft: #5c4636;
+      --felt-dark: #15372b;
+      --felt-mid: #1d4a3a;
+      --felt-edge: #0d241c;
+      --jade: #156c5d;
+      --jade-bright: #1e8875;
+      --jade-soft: #d9ece4;
+      --cinnabar: #b53d2e;
+      --cinnabar-soft: #f5ddd7;
+      --sapphire: #245b9e;
+      --focus-ring: #ffd45a;
+      --focus-outer: #1a100a;
+      --shadow-heavy: 0 26px 60px rgba(8, 4, 2, 0.62);
+      --shadow-card: 0 14px 32px rgba(10, 5, 2, 0.38);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", Arial, sans-serif;
+      line-height: 1.6;
+      color: var(--ivory);
+      background:
+        radial-gradient(circle at 22% 14%, rgba(164, 110, 62, 0.20) 0%, transparent 44%),
+        radial-gradient(circle at 82% 86%, rgba(110, 66, 34, 0.22) 0%, transparent 48%),
+        repeating-linear-gradient(
+          92deg,
+          rgba(255, 224, 185, 0.018) 0px,
+          rgba(255, 224, 185, 0.018) 2px,
+          transparent 2px,
+          transparent 9px
+        ),
+        linear-gradient(155deg, #21140d 0%, #160d08 55%, #24160e 100%);
+      overflow-x: hidden;
+    }
+
+    /* 统一无障碍高对比双层焦点环 */
+    button:focus-visible,
+    #board td:focus-visible,
+    input:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 3px solid var(--focus-ring);
+      outline-offset: 2px;
+      box-shadow: 0 0 0 6px rgba(26, 16, 10, 0.72);
+    }
+
+    /* ================= 起始页：精装胡桃木桌游典藏盒封面 ================= */
+    .start-page {
+      width: min(100% - 28px, 1080px);
+      margin: 18px auto 24px;
+      padding: 20px 26px 22px;
+      position: relative;
+      border-radius: 22px;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(212, 168, 79, 0.14), transparent 56%),
+        repeating-linear-gradient(
+          8deg,
+          rgba(255, 232, 200, 0.02) 0px,
+          rgba(255, 232, 200, 0.02) 3px,
+          transparent 3px,
+          transparent 14px
+        ),
+        linear-gradient(160deg, #352014 0%, #24150d 55%, #2f1c11 100%);
+      border: 3px solid #6b4328;
+      box-shadow:
+        inset 0 0 0 2px rgba(212, 168, 79, 0.34),
+        inset 0 1px 0 rgba(255, 235, 195, 0.2),
+        var(--shadow-heavy);
+    }
+
+    .start-page::before {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      border-radius: 14px;
+      border: 1px solid rgba(212, 168, 79, 0.28);
+      pointer-events: none;
+    }
+
+    .cover-header {
+      position: relative;
+      text-align: center;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(212, 168, 79, 0.28);
+    }
+
+    .lang-bar {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 2px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .lang-bar label {
+      font-size: 0.8rem;
+      color: #dfd0b8;
+      font-weight: 700;
+    }
+
+    .lang-select {
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 8px;
+      border: 1px solid rgba(212, 168, 79, 0.52);
+      background: rgba(24, 14, 8, 0.88);
+      color: #fff3da;
+      cursor: pointer;
+    }
+
+    .cover-emblem {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 3px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(212, 168, 79, 0.48);
+      background: rgba(20, 11, 6, 0.55);
+      color: var(--brass-bright);
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .start-page h1 {
+      font-family: "Songti SC", "STSong", "Noto Serif SC", Georgia, serif;
+      font-size: clamp(1.75rem, 3.2vw, 2.4rem);
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: #fff6e5;
+      text-shadow: 0 3px 10px rgba(0, 0, 0, 0.55);
+      margin-bottom: 2px;
+    }
+
+    .cover-subtitle {
+      color: #d6c2a5;
+      font-size: 0.88rem;
+      letter-spacing: 0.04em;
+    }
+
+    .start-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .intro {
+      grid-column: 1 / -1;
+      background: linear-gradient(135deg, rgba(21, 55, 43, 0.78), rgba(28, 22, 17, 0.90));
+      border: 1px solid rgba(212, 168, 79, 0.45);
+      border-left: 5px solid var(--brass);
+    }
+
+    .intro,
+    .game-rules,
+    .board-description,
+    .accessibility-info,
+    .dice-modes-info,
+    .author-note {
+      padding: 9px 13px;
+      border-radius: 11px;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.2);
+    }
+
+    .author-note {
+      grid-column: 1 / -1;
+      background: linear-gradient(135deg, rgba(64, 40, 22, 0.78), rgba(26, 15, 9, 0.90));
+      border: 1px solid rgba(212, 168, 79, 0.44);
+      border-inline-start: 5px solid var(--brass-bright);
+    }
+
+    .game-author-note {
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      background: rgba(75, 45, 22, 0.08);
+      border: 1px solid rgba(110, 74, 34, 0.28);
+      border-inline-start: 4px solid var(--brass-dark);
+      color: #3a2719;
+      font-size: 0.92rem;
+      line-height: 1.6;
+    }
+
+    .game-author-note strong {
+      color: #4b2d16;
+      font-family: "Songti SC", Georgia, serif;
+    }
+
+    .game-rules,
+    .board-description,
+    .accessibility-info,
+    .dice-modes-info {
+      background: rgba(22, 13, 8, 0.62);
+      border: 1px solid rgba(212, 168, 79, 0.24);
+    }
+
+    .start-page h2 {
+      font-family: "Songti SC", "STSong", Georgia, serif;
+      color: var(--brass-bright);
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+      letter-spacing: 0.04em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .start-page p,
+    .start-page li {
+      color: #ece0cd;
+      font-size: 0.9rem;
+      line-height: 1.56;
+    }
+
+    .start-page ul {
+      padding-inline-start: 18px;
+    }
+
+    .start-page li {
+      margin-bottom: 4px;
+    }
+
+    .start-controls {
+      margin-top: 16px;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .start-hint {
+      color: #d6c2a5;
+      font-size: 0.88rem;
+      margin-bottom: 8px;
+    }
+
+    /* 实体黄铜/翠绿质感按钮 */
+    button {
+      font-family: inherit;
+      font-weight: 700;
+      border-radius: 12px;
+      padding: 11px 18px;
+      min-height: 46px;
+      font-size: 1rem;
+      cursor: pointer;
+      border: 1px solid rgba(255, 240, 200, 0.28);
+      color: #fffaf0;
+      background: linear-gradient(180deg, #247b69 0%, #17574a 100%);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.22),
+        0 4px 0 #0d362e,
+        0 10px 18px rgba(0, 0, 0, 0.35);
+      transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.14s ease;
+    }
+
+    button:hover:not(:disabled) {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    button:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.15),
+        0 2px 0 #0d362e,
+        0 4px 8px rgba(0, 0, 0, 0.35);
+    }
+
+    button:disabled,
+    button[aria-disabled="true"],
+    button.is-busy {
+      cursor: not-allowed;
+      opacity: 0.54;
+      filter: grayscale(0.38);
+      transform: none;
+      box-shadow: 0 2px 0 rgba(0, 0, 0, 0.3);
+    }
+
+    .btn-brass {
+      color: #24160a;
+      background: linear-gradient(180deg, #f3d282 0%, #d4a448 58%, #bc8a2d 100%);
+      border-color: rgba(255, 246, 214, 0.65);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.55),
+        0 4px 0 #7b5614,
+        0 10px 20px rgba(0, 0, 0, 0.38);
+    }
+
+    .btn-brass:active:not(:disabled) {
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.35),
+        0 2px 0 #7b5614,
+        0 4px 8px rgba(0, 0, 0, 0.35);
+    }
+
+    .btn-wood {
+      color: #f6ead7;
+      background: linear-gradient(180deg, #563623 0%, #3d2517 100%);
+      border-color: rgba(212, 168, 79, 0.35);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 224, 185, 0.16),
+        0 4px 0 #23140b,
+        0 8px 16px rgba(0, 0, 0, 0.32);
+    }
+
+    .btn-wood:active:not(:disabled) {
+      box-shadow:
+        inset 0 1px 0 rgba(255, 224, 185, 0.1),
+        0 2px 0 #23140b,
+        0 4px 8px rgba(0, 0, 0, 0.32);
+    }
+
+    .start-controls button {
+      font-size: 1.15rem;
+      padding: 11px 38px;
+      min-height: 48px;
+      letter-spacing: 0.08em;
+    }
+
+    /* ================= 游戏主界面：桌面左右双栏实木台面 ================= */
+    #gamePage {
+      width: min(100% - 28px, 1220px);
+      margin: 0 auto;
+      padding: 20px 0 38px;
+    }
+
+    .game-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding: 10px 20px;
+      border-radius: 14px;
+      background: linear-gradient(180deg, rgba(61, 37, 23, 0.92), rgba(40, 24, 14, 0.95));
+      border: 1px solid rgba(212, 168, 79, 0.36);
+      box-shadow: var(--shadow-card);
+    }
+
+    .game-title-group {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    #gamePage h1 {
+      font-family: "Songti SC", "STSong", Georgia, serif;
+      font-size: clamp(1.45rem, 2.6vw, 2rem);
+      font-weight: 800;
+      color: #fff5e1;
+      letter-spacing: 0.06em;
+    }
+
+    .edition-tag {
+      font-size: 0.78rem;
+      color: var(--brass-bright);
+      letter-spacing: 0.14em;
+      padding: 2px 10px;
+      border: 1px solid rgba(212, 168, 79, 0.4);
+      border-radius: 999px;
+      background: rgba(20, 11, 6, 0.45);
+    }
+
+    .game-info {
+      font-size: 0.95rem;
+      color: #e8d9c0;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .player-legend {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .player-indicator {
+      display: inline-block;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 247, 230, 0.9);
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.45);
+    }
+
+    .player-indicator.player1 {
+      background: radial-gradient(circle at 32% 30%, #ff8b7a, #b52d24 72%);
+    }
+
+    .player-indicator.player2 {
+      background: radial-gradient(circle at 32% 30%, #7bb9ff, #1d4e96 72%);
+    }
+
+    /* 主体左右双栏 */
+    .tabletop-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 365px;
+      gap: 24px;
+      align-items: start;
+    }
+
+    /* 左侧：胡桃木实木立体棋盘框 */
+    .board-stage {
+      display: flex;
+      justify-content: center;
+    }
+
+    .board-container {
+      width: 100%;
+      max-width: 636px;
+      padding: 18px;
+      position: relative;
+      border-radius: 22px;
+      background:
+        repeating-linear-gradient(
+          6deg,
+          rgba(255, 224, 185, 0.025) 0px,
+          rgba(255, 224, 185, 0.025) 2px,
+          transparent 2px,
+          transparent 11px
+        ),
+        linear-gradient(145deg, #694127 0%, #442818 48%, #2e1b10 100%);
+      border: 3px solid #7e4f31;
+      box-shadow:
+        inset 0 2px 2px rgba(255, 232, 198, 0.25),
+        inset 0 -3px 6px rgba(15, 7, 3, 0.65),
+        inset 0 0 0 7px rgba(34, 19, 10, 0.42),
+        var(--shadow-heavy);
+    }
+
+    /* 四角黄铜镶边包角 */
+    .brass-corner {
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      pointer-events: none;
+      border-color: var(--brass);
+      border-style: solid;
+      opacity: 0.85;
+    }
+    .brass-corner.tl { top: 8px; left: 8px; border-width: 3px 0 0 3px; border-top-left-radius: 10px; }
+    .brass-corner.tr { top: 8px; right: 8px; border-width: 3px 3px 0 0; border-top-right-radius: 10px; }
+    .brass-corner.bl { bottom: 8px; left: 8px; border-width: 0 0 3px 3px; border-bottom-left-radius: 10px; }
+    .brass-corner.br { bottom: 8px; right: 8px; border-width: 0 3px 3px 0; border-bottom-right-radius: 10px; }
+
+    .board-wrapper {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 3px solid #2b190f;
+      box-shadow:
+        0 0 0 1px rgba(212, 168, 79, 0.55),
+        inset 0 0 22px rgba(45, 26, 12, 0.22);
+      background: var(--ivory);
+    }
+
+    #boardBg {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      grid-template-rows: repeat(10, 1fr);
+      pointer-events: none;
+    }
+
+    #boardBg .bg-cell {
+      border: 1px solid rgba(92, 66, 44, 0.24);
+      background: var(--ivory);
+    }
+
+    #boardBg .bg-cell.alt {
+      background: var(--ivory-alt);
+    }
+
+    #boardBg .bg-cell.ladder {
+      background: linear-gradient(145deg, #dff0e8 0%, #c6e3d6 100%);
+    }
+
+    #boardBg .bg-cell.snake {
+      background: linear-gradient(145deg, #fae5df 0%, #f1ccc4 100%);
+    }
+
+    #boardBg .bg-cell.start {
+      background: linear-gradient(145deg, #e5efd4 0%, #d4e3bc 100%);
+    }
+
+    #boardBg .bg-cell.end {
+      background: linear-gradient(145deg, #fdf0cb 0%, #f4d98d 100%);
+    }
+
+    #board {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      height: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      background: transparent;
+      pointer-events: auto;
+    }
+
+    #board tbody {
+      display: table-row-group;
+      height: 100%;
+    }
+
+    #board tr {
+      height: 10%;
+    }
+
+    #board td {
+      width: 10%;
+      height: 10%;
+      position: relative;
+      border: 1px solid transparent;
+      padding: 3px;
+      vertical-align: top;
+      text-align: left;
+      background: transparent;
+      color: var(--ink);
+      transition: box-shadow 0.24s ease;
+      user-select: none;
+    }
+
+    #board td.ladder { color: #0e4a3d; }
+    #board td.snake { color: #7d2018; }
+    #board td.start { color: #294916; }
+    #board td.end { color: #634109; }
+
+    #board td.step-trail {
+      box-shadow: inset 0 0 0 3px rgba(212, 168, 79, 0.85), inset 0 0 18px rgba(212, 168, 79, 0.35);
+    }
+
+    #board td.cell-interactive {
+      cursor: pointer;
+    }
+
+    #board td.cell-interactive:hover {
+      box-shadow: inset 0 0 0 3px rgba(21, 108, 93, 0.72);
+    }
+
+    /* 棋盘连线 Canvas 在第 2 层（底色之上、数字与棋子之下） */
+    #connections {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    /* 格子数字在最高层（z-index: 4），且带有柔光象牙衬底，确保即使和梯子/蛇身交叉也清晰可读 */
+    .cell-num {
+      position: relative;
+      z-index: 4;
+      display: inline-block;
+      padding: 0 4px;
+      border-radius: 5px;
+      font-size: clamp(0.66rem, 1.15vw, 0.88rem);
+      font-weight: 800;
+      line-height: 1.25;
+      background: rgba(248, 241, 226, 0.90);
+      box-shadow: 0 1px 2px rgba(36, 24, 17, 0.14);
+      pointer-events: none;
+    }
+
+    .cell-badge {
+      position: relative;
+      z-index: 4;
+      display: inline-block;
+      margin-left: 2px;
+      padding: 0 3px;
+      border-radius: 4px;
+      background: rgba(255, 249, 232, 0.88);
+      font-size: clamp(0.54rem, 0.8vw, 0.66rem);
+      font-weight: 700;
+      white-space: nowrap;
+      opacity: 0.92;
+      pointer-events: none;
+    }
+
+    #board td.ladder .cell-num {
+      background: rgba(226, 243, 236, 0.92);
+    }
+
+    #board td.snake .cell-num {
+      background: rgba(250, 232, 227, 0.92);
+    }
+
+    #board td.end .cell-num {
+      background: rgba(254, 245, 214, 0.94);
+      color: #704704;
+    }
+
+    .cell-tokens {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 4px;
+      z-index: 4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      min-height: 20px;
+      pointer-events: none;
+    }
+
+    /* 立体珐琅/树脂桌游棋子 */
+    .player-token {
+      display: inline-block;
+      width: clamp(16px, 2.5vw, 25px);
+      height: clamp(16px, 2.5vw, 25px);
+      border-radius: 50%;
+      position: relative;
+      border: 2px solid rgba(255, 249, 235, 0.92);
+      box-shadow:
+        inset -2px -3px 5px rgba(0, 0, 0, 0.38),
+        inset 2px 2px 4px rgba(255, 255, 255, 0.55),
+        0 3px 6px rgba(20, 10, 4, 0.52);
+      transition: transform 0.2s ease, opacity 0.15s ease;
+    }
+
+    .player-token::after {
+      content: "";
+      position: absolute;
+      top: 18%;
+      left: 22%;
+      width: 30%;
+      height: 26%;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.58);
+      transform: rotate(-20deg);
+    }
+
+    .player-token.player1 {
+      background: radial-gradient(circle at 34% 28%, #ff9384 0%, #cf382b 58%, #821b14 100%);
+      box-shadow:
+        inset -2px -3px 5px rgba(60, 8, 5, 0.45),
+        inset 2px 2px 4px rgba(255, 210, 200, 0.5),
+        0 0 0 1px #8c2319,
+        0 4px 7px rgba(20, 10, 4, 0.5);
+    }
+
+    .player-token.player2 {
+      background: radial-gradient(circle at 34% 28%, #8bc5ff 0%, #2b6ec4 58%, #153b73 100%);
+      box-shadow:
+        inset -2px -3px 5px rgba(8, 25, 60, 0.45),
+        inset 2px 2px 4px rgba(210, 235, 255, 0.55),
+        0 0 0 1px #17417d,
+        0 4px 7px rgba(20, 10, 4, 0.5);
+    }
+
+    .player-token.is-moving-hidden {
+      opacity: 0;
+    }
+
+    /* 棋子平滑动画浮层与粒子特效层（z-index: 4，完全 aria-hidden） */
+    #pawnOverlay {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    .animated-pawn {
+      position: absolute;
+      width: clamp(20px, 3vw, 29px);
+      height: clamp(20px, 3vw, 29px);
+      transform: translate(-50%, -50%);
+      will-change: left, top, transform;
+    }
+
+    .animated-pawn .pawn-shadow {
+      position: absolute;
+      left: 50%;
+      bottom: -5px;
+      width: 86%;
+      height: 36%;
+      border-radius: 50%;
+      background: rgba(20, 10, 4, 0.42);
+      transform: translateX(-50%);
+      filter: blur(1.5px);
+    }
+
+    .animated-pawn .player-token {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    #fxCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    /* ================= 右侧：胡桃木实体控制托盘 ================= */
+    .control-tray {
+      padding: 18px;
+      border-radius: 20px;
+      background:
+        repeating-linear-gradient(
+          10deg,
+          rgba(255, 224, 185, 0.02) 0px,
+          rgba(255, 224, 185, 0.02) 2px,
+          transparent 2px,
+          transparent 12px
+        ),
+        linear-gradient(165deg, #4b2e1d 0%, #311d11 55%, #24140b 100%);
+      border: 2px solid #75492c;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 232, 198, 0.2),
+        inset 0 0 0 1px rgba(212, 168, 79, 0.25),
+        var(--shadow-heavy);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* 轮次与公平先手横幅 */
+    .round-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 12px;
+      border-radius: 10px;
+      background: rgba(18, 10, 5, 0.72);
+      border: 1px solid rgba(212, 168, 79, 0.32);
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--brass-bright);
+    }
+
+    .final-chance-pill {
+      display: none;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #d84b38, #9c2419);
+      color: #fff6e5;
+      font-size: 0.75rem;
+      border: 1px solid rgba(255, 224, 175, 0.55);
+      box-shadow: 0 0 10px rgba(216, 75, 56, 0.45);
+    }
+
+    .final-chance-pill.is-visible {
+      display: inline-block;
+    }
+
+    .first-tag {
+      display: none;
+      margin-inline-start: 4px;
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: rgba(212, 168, 79, 0.22);
+      border: 1px solid rgba(212, 168, 79, 0.45);
+      color: var(--brass-bright);
+      font-size: 0.68rem;
+      font-weight: 700;
+    }
+
+    .first-tag.is-visible {
+      display: inline-block;
+    }
+
+    /* 玩家铭牌卡 */
+    .player-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .player-card {
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(22, 13, 8, 0.62);
+      border: 1px solid rgba(212, 168, 79, 0.25);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+    }
+
+    .player-card.active {
+      background: linear-gradient(145deg, rgba(64, 42, 24, 0.92), rgba(32, 20, 12, 0.95));
+      border-color: var(--brass-bright);
+      box-shadow: 0 0 0 1px rgba(236, 199, 116, 0.45), 0 6px 16px rgba(0, 0, 0, 0.35);
+    }
+
+    .player-card-meta {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .player-card-name {
+      font-size: 0.84rem;
+      color: #e9d9bf;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+
+    .turn-pip {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--brass-bright);
+      box-shadow: 0 0 8px var(--brass-bright);
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .player-card.active .turn-pip {
+      opacity: 1;
+    }
+
+    .player-card-pos {
+      font-family: "Songti SC", Georgia, serif;
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: #fff6e2;
+      margin-top: 2px;
+    }
+
+    /* 羊皮纸黄铜状态播报牌 */
+    .status {
+      min-height: 76px;
+      padding: 13px 15px;
+      border-radius: 12px;
+      background: linear-gradient(160deg, #faf2e2 0%, #efe2c8 100%);
+      color: #27190e;
+      border: 1px solid #d0b27a;
+      border-left: 5px solid var(--brass-dark);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 6px 14px rgba(0, 0, 0, 0.28);
+      font-size: 0.98rem;
+      font-weight: 700;
+      line-height: 1.5;
+      display: flex;
+      align-items: center;
+    }
+
+    .status.is-error {
+      border-left-color: var(--cinnabar);
+      animation: gentleShake 0.36s ease;
+    }
+
+    @keyframes gentleShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      50% { transform: translateX(5px); }
+      75% { transform: translateX(-3px); }
+    }
+
+    /* 深墨绿天鹅绒 3D 象牙骰盘 */
+    .dice-tray {
+      position: relative;
+      padding: 16px 14px 14px;
+      border-radius: 16px;
+      background:
+        radial-gradient(circle at 50% 42%, rgba(44, 108, 84, 0.45), transparent 68%),
+        linear-gradient(160deg, var(--felt-mid) 0%, var(--felt-dark) 62%, var(--felt-edge) 100%);
+      border: 4px solid #3c2416;
+      box-shadow:
+        inset 0 4px 16px rgba(0, 0, 0, 0.58),
+        inset 0 0 0 1px rgba(212, 168, 79, 0.32),
+        0 2px 0 rgba(255, 226, 182, 0.14);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .dice-scene {
+      width: 78px;
+      height: 78px;
+      perspective: 420px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .dice-floor-shadow {
+      position: absolute;
+      bottom: 2px;
+      width: 62px;
+      height: 14px;
+      border-radius: 50%;
+      background: rgba(4, 12, 9, 0.62);
+      filter: blur(4px);
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+
+    .dice-scene.is-rolling .dice-floor-shadow {
+      transform: scale(1.25);
+      opacity: 0.38;
+    }
+
+    .dice-cube {
+      width: 60px;
+      height: 60px;
+      position: relative;
+      transform-style: preserve-3d;
+      transform: rotateX(-18deg) rotateY(22deg);
+      transition: transform 0.68s cubic-bezier(0.22, 1.12, 0.36, 1);
+    }
+
+    .dice-cube.rolling {
+      transition: transform 0.72s cubic-bezier(0.18, 0.88, 0.32, 1.06);
+    }
+
+    .die-face {
+      position: absolute;
+      width: 60px;
+      height: 60px;
+      border-radius: 11px;
+      padding: 9px;
+      background: radial-gradient(circle at 30% 25%, #fffdf7 0%, #f3e8d2 70%, #dfd0b1 100%);
+      border: 1px solid #c9b58c;
+      box-shadow:
+        inset 0 0 8px rgba(130, 100, 56, 0.2),
+        inset 1px 1px 0 rgba(255, 255, 255, 0.9);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(3, 1fr);
+      place-items: center;
+      backface-visibility: hidden;
+    }
+
+    .face-1 { transform: rotateY(0deg) translateZ(30px); }
+    .face-2 { transform: rotateY(90deg) translateZ(30px); }
+    .face-3 { transform: rotateX(90deg) translateZ(30px); }
+    .face-4 { transform: rotateX(-90deg) translateZ(30px); }
+    .face-5 { transform: rotateY(-90deg) translateZ(30px); }
+    .face-6 { transform: rotateY(180deg) translateZ(30px); }
+
+    .pip {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #211812;
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.75), 0 1px 0 rgba(255, 255, 255, 0.75);
+    }
+
+    .pip.red {
+      background: #b52b21;
+      width: 12px;
+      height: 12px;
+    }
+
+    .pip.p1 { grid-area: 1 / 1; }
+    .pip.p2 { grid-area: 1 / 3; }
+    .pip.p3 { grid-area: 2 / 1; }
+    .pip.p4 { grid-area: 2 / 2; }
+    .pip.p5 { grid-area: 2 / 3; }
+    .pip.p6 { grid-area: 3 / 1; }
+    .pip.p7 { grid-area: 3 / 3; }
+
+    .dice {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #d9ebdf;
+      letter-spacing: 0.04em;
+      min-height: 1.5em;
+      text-align: center;
+    }
+
+    /* 控制按钮组 */
+    .controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    #rollDiceBtn {
+      grid-column: 1 / -1;
+      font-size: 1.12rem;
+      min-height: 52px;
+    }
+
+    #readPositionsBtn,
+    #modeToggleBtn {
+      font-size: 0.9rem;
+      padding: 8px 12px;
+      min-height: 44px;
+    }
+
+    #modeToggleBtn {
+      grid-column: 1 / -1;
+    }
+
+    .audio-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .audio-controls button {
+      font-size: 0.88rem;
+      min-height: 40px;
+      padding: 8px 10px;
+    }
+
+    button[aria-pressed="false"] {
+      opacity: 0.72;
+      background: linear-gradient(180deg, #3c291e 0%, #2a1c14 100%);
+      color: #bda98f;
+    }
+
+    .shortcut-hint {
+      font-size: 0.82rem;
+      color: #d3c0a4;
+      line-height: 1.5;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: rgba(18, 10, 6, 0.45);
+      border: 1px solid rgba(212, 168, 79, 0.18);
+    }
+
+    /* 下方典藏折页说明书 */
+    .instructions {
+      margin-top: 22px;
+      padding: 20px 26px;
+      border-radius: 16px;
+      background: linear-gradient(160deg, rgba(247, 239, 223, 0.95), rgba(235, 222, 196, 0.96));
+      color: var(--ink);
+      border: 2px solid #b49257;
+      box-shadow: var(--shadow-card);
+    }
+
+    .instructions h2 {
+      font-family: "Songti SC", Georgia, serif;
+      color: #4b2d16;
+      font-size: 1.18rem;
+      margin-bottom: 10px;
+      border-bottom: 1px solid rgba(110, 74, 34, 0.22);
+      padding-bottom: 6px;
+    }
+
+    .instructions ul {
+      padding-left: 20px;
+      columns: 2;
+      column-gap: 28px;
+    }
+
+    .instructions li {
+      margin: 5px 0;
+      font-size: 0.93rem;
+      color: #3a2719;
+      break-inside: avoid;
+    }
+
+    /* ================= 模态对话框 ================= */
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(13, 8, 5, 0.78);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 16px;
+    }
+
+    .modal-content {
+      width: min(100%, 490px);
+      padding: 28px 26px;
+      border-radius: 18px;
+      background: linear-gradient(160deg, #faf2e2 0%, #ede0c4 100%);
+      color: var(--ink);
+      border: 3px solid #6b4328;
+      box-shadow:
+        inset 0 0 0 1px rgba(212, 168, 79, 0.48),
+        var(--shadow-heavy);
+      text-align: center;
+    }
+
+    .modal h3 {
+      font-family: "Songti SC", Georgia, serif;
+      color: #3d2312;
+      font-size: 1.38rem;
+      margin-bottom: 14px;
+    }
+
+    .modal p {
+      color: #4f3825;
+      margin-bottom: 8px;
+    }
+
+    .modal-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      margin-top: 18px;
+    }
+
+    .modal-buttons button {
+      flex: 1 1 180px;
+      line-height: 1.35;
+    }
+
+    .modal input {
+      padding: 10px 14px;
+      font-size: 1.45rem;
+      font-weight: 800;
+      width: 120px;
+      text-align: center;
+      margin: 10px 0 4px;
+      border: 2px solid #8a6439;
+      border-radius: 10px;
+      background: #fffcf4;
+      color: #24160a;
+    }
+
+    /* ================= 响应式适配 ================= */
+    @media (max-width: 1020px) {
+      .tabletop-layout {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+      .control-tray {
+        max-width: 688px;
+        width: 100%;
+        margin: 0 auto;
+      }
+      .instructions ul {
+        columns: 1;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .start-page {
+        padding: 24px 18px 28px;
+        margin: 16px auto 28px;
+      }
+      .start-grid {
+        grid-template-columns: 1fr;
+      }
+      .board-container {
+        padding: 11px;
+        border-radius: 16px;
+      }
+      .brass-corner {
+        width: 16px;
+        height: 16px;
+      }
+      #board td {
+        padding: 1px;
+      }
+      .cell-badge {
+        display: none;
+      }
+      .player-cards {
+        grid-template-columns: 1fr;
+      }
+      .controls {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- 原生音频元素，随页面打开立即绑定并尝试自动播音 -->
+  <audio id="bgmPlayer" autoplay loop preload="auto" aria-hidden="true"></audio>
+
+  <!-- 起始页 -->
+  <div id="startPage" class="start-page" role="document" tabindex="0">
+    <div class="lang-bar">
+      <label id="startLangLabel" for="startLangSelect">语言</label>
+      <select id="startLangSelect" class="lang-select" aria-label="Language"></select>
+    </div>
+    <div class="cover-header">
+      <div class="cover-emblem" id="coverEmblem">COLLECTOR WOOD EDITION · 典藏实木桌游</div>
+      <h1 id="coverTitle">无障碍双人蛇棋</h1>
+      <p class="cover-subtitle" id="coverSubtitle">实木棋盘 · 真实桌游拟音 · 全程读屏无障碍</p>
+    </div>
+
+    <div class="start-grid">
+      <div class="intro" aria-labelledby="intro-heading">
+        <h2 id="intro-heading">游戏简介</h2>
+        <p id="introBody"></p>
+      </div>
+
+      <div class="board-description" aria-labelledby="board-heading">
+        <h2 id="board-heading">棋盘说明</h2>
+        <p id="boardP1"></p>
+        <p id="boardP2"></p>
+      </div>
+
+      <div class="game-rules" aria-labelledby="rules-heading">
+        <h2 id="rules-heading">游戏玩法</h2>
+        <ul id="rulesList"></ul>
+      </div>
+
+      <div class="author-note" aria-labelledby="author-heading">
+        <h2 id="author-heading">作者感言</h2>
+        <p id="authorBody"></p>
+      </div>
+    </div>
+
+    <div class="start-controls">
+      <p class="start-hint" id="startHint"></p>
+      <button id="startGameBtn" class="btn-brass" tabindex="0">开始游戏</button>
+    </div>
+  </div>
+
+  <!-- 游戏主界面 -->
+  <div id="gamePage" style="display: none;">
+    <header class="game-header">
+      <div class="game-title-group">
+        <h1 id="gameTitle">双人蛇棋</h1>
+        <span class="edition-tag" id="editionTag">典藏实木版</span>
+      </div>
+      <div class="game-info">
+        <span class="player-legend" id="legendP1"><span class="player-indicator player1" id="legendDot1"></span><span id="legendText1">玩家1 · 宝石红</span></span>
+        <span class="player-legend" id="legendP2"><span class="player-indicator player2" id="legendDot2"></span><span id="legendText2">玩家2 · 宝蓝</span></span>
+        <span class="player-legend">
+          <label id="gameLangLabel" for="gameLangSelect" style="font-size:0.84rem;color:#dfd0b8;">语言</label>
+          <select id="gameLangSelect" class="lang-select" aria-label="Language"></select>
+        </span>
+      </div>
+    </header>
+
+    <main class="tabletop-layout">
+      <!-- 左侧：实木棋盘舞台 -->
+      <section class="board-stage" id="boardStage" aria-label="游戏棋盘区域">
+        <div class="board-container">
+          <span class="brass-corner tl" aria-hidden="true"></span>
+          <span class="brass-corner tr" aria-hidden="true"></span>
+          <span class="brass-corner bl" aria-hidden="true"></span>
+          <span class="brass-corner br" aria-hidden="true"></span>
+          <div class="board-wrapper" id="boardWrapper" dir="ltr">
+            <div id="boardBg" aria-hidden="true"></div>
+            <canvas id="connections" width="1280" height="1280" aria-hidden="true"></canvas>
+            <table id="board" role="grid" aria-label="蛇棋棋盘，10行10列共100格，第一行在顶部，第十行在底部"></table>
+            <div id="pawnOverlay" aria-hidden="true"></div>
+            <canvas id="fxCanvas" width="1280" height="1280" aria-hidden="true"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- 右侧：胡桃木实体控制托盘 -->
+      <aside class="control-tray" id="controlTray" aria-label="游戏控制托盘">
+        <div class="round-banner" aria-hidden="true">
+          <span id="roundBadgeText">第 1 轮</span>
+          <span id="finalChancePill" class="final-chance-pill">最后补掷机会</span>
+        </div>
+
+        <div class="player-cards" aria-hidden="true">
+          <div id="cardP1" class="player-card active">
+            <span class="player-token player1"></span>
+            <div class="player-card-meta">
+              <div class="player-card-name"><span><span id="cardNameP1">红方玩家</span><span id="firstTagP1" class="first-tag">先手</span></span> <span class="turn-pip"></span></div>
+              <div id="posTextP1" class="player-card-pos">第 1 格</div>
+            </div>
+          </div>
+          <div id="cardP2" class="player-card">
+            <span class="player-token player2"></span>
+            <div class="player-card-meta">
+              <div class="player-card-name"><span><span id="cardNameP2">蓝方玩家</span><span id="firstTagP2" class="first-tag">先手</span></span> <span class="turn-pip"></span></div>
+              <div id="posTextP2" class="player-card-pos">第 1 格</div>
+            </div>
+          </div>
+        </div>
+
+        <div id="status" class="status" role="status" aria-live="polite" aria-atomic="true">
+          点击“开始新游戏”开始游戏
+        </div>
+
+        <div class="dice-tray">
+          <div class="dice-scene" id="diceScene" aria-hidden="true">
+            <div class="dice-floor-shadow"></div>
+            <div class="dice-cube" id="diceCube">
+              <!-- Face 1 (Front): 1 red pip -->
+              <div class="die-face face-1">
+                <span class="pip red p4"></span>
+              </div>
+              <!-- Face 2 (Right): 2 pips -->
+              <div class="die-face face-2">
+                <span class="pip p1"></span><span class="pip p7"></span>
+              </div>
+              <!-- Face 3 (Top): 3 pips -->
+              <div class="die-face face-3">
+                <span class="pip p1"></span><span class="pip p4"></span><span class="pip p7"></span>
+              </div>
+              <!-- Face 4 (Bottom): 4 red pips -->
+              <div class="die-face face-4">
+                <span class="pip red p1"></span><span class="pip red p2"></span><span class="pip red p6"></span><span class="pip red p7"></span>
+              </div>
+              <!-- Face 5 (Left): 5 pips -->
+              <div class="die-face face-5">
+                <span class="pip p1"></span><span class="pip p2"></span><span class="pip p4"></span><span class="pip p6"></span><span class="pip p7"></span>
+              </div>
+              <!-- Face 6 (Back): 6 pips -->
+              <div class="die-face face-6">
+                <span class="pip p1"></span><span class="pip p2"></span><span class="pip p3"></span><span class="pip p5"></span><span class="pip p6"></span><span class="pip p7"></span>
+              </div>
+            </div>
+          </div>
+          <div class="dice" id="dice" aria-hidden="true">待投掷</div>
+        </div>
+
+        <div class="controls">
+          <button id="rollDiceBtn" accesskey="r" aria-disabled="true" class="is-busy">掷骰子 (Alt+R)</button>
+          <button id="newGameBtn" class="btn-brass">开始新游戏</button>
+          <button id="readPositionsBtn" class="btn-wood" accesskey="p">读当前位置 (Alt+P)</button>
+          <button id="modeToggleBtn" class="btn-wood">模式：电脑自动</button>
+        </div>
+
+        <div class="audio-controls">
+          <button id="sfxToggleBtn" class="btn-wood" accesskey="m" aria-pressed="true">音效：开 (Alt+M)</button>
+          <button id="bgmToggleBtn" class="btn-wood" accesskey="b" aria-pressed="true">音乐：开 (Alt+B)</button>
+        </div>
+      </aside>
+    </main>
+
+    <section class="instructions" aria-labelledby="instructions-heading">
+      <h2 id="instructions-heading">桌游操作说明</h2>
+      <ul id="instructionsList"></ul>
+      <div class="game-author-note">
+        <strong id="gameAuthorHeading">作者感言</strong>：<span id="gameAuthorBody"></span>
+      </div>
+    </section>
+  </div>
+
+  <!-- 掷骰子模式选择对话框 -->
+  <div id="modeModal" class="modal" role="dialog" aria-labelledby="modal-title" aria-modal="true">
+    <div class="modal-content">
+      <h3 id="modal-title">请选择掷骰子模式</h3>
+      <p id="modeModalDesc"></p>
+      <div class="modal-buttons">
+        <button id="autoModeBtn">
+          <span id="autoModeTitle">电脑自动掷骰子</span><br><small id="autoModeSub" style="font-size: 0.78em; opacity: 0.9;"></small>
+        </button>
+        <button id="manualModeBtn" class="btn-brass">
+          <span id="manualModeTitle">真人掷骰子</span><br><small id="manualModeSub" style="font-size: 0.78em; opacity: 0.85;"></small>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 手动输入骰子点数对话框 -->
+  <div id="diceInputModal" class="modal" role="dialog" aria-labelledby="dice-input-title" aria-modal="true">
+    <div class="modal-content">
+      <h3 id="dice-input-title">请输入骰子点数</h3>
+      <p id="diceModalDesc"></p>
+      <input type="number" id="diceInput" min="1" max="6">
+      <div class="modal-buttons">
+        <button id="confirmDiceBtn" class="btn-brass">确认</button>
+        <button id="cancelDiceBtn" class="btn-wood">取消</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /*__EMBEDDED_AUDIO_PLACEHOLDER__*/
+    /*__I18N_DATA_PLACEHOLDER__*/
+
+    // ================= DOM 引用 =================
+    const startPage = document.getElementById('startPage');
+    const gamePage = document.getElementById('gamePage');
+    const startGameBtn = document.getElementById('startGameBtn');
+    const modeModal = document.getElementById('modeModal');
+    const autoModeBtn = document.getElementById('autoModeBtn');
+    const manualModeBtn = document.getElementById('manualModeBtn');
+    const diceInputModal = document.getElementById('diceInputModal');
+    const diceInput = document.getElementById('diceInput');
+    const confirmDiceBtn = document.getElementById('confirmDiceBtn');
+    const cancelDiceBtn = document.getElementById('cancelDiceBtn');
+
+    const boardEl = document.getElementById('board');
+    const boardWrapper = document.getElementById('boardWrapper');
+    const canvasEl = document.getElementById('connections');
+    const ctx = canvasEl.getContext('2d');
+    const fxCanvas = document.getElementById('fxCanvas');
+    const fxCtx = fxCanvas.getContext('2d');
+    const pawnOverlay = document.getElementById('pawnOverlay');
+    const statusEl = document.getElementById('status');
+    const diceEl = document.getElementById('dice');
+    const diceScene = document.getElementById('diceScene');
+    const diceCube = document.getElementById('diceCube');
+    const newGameBtn = document.getElementById('newGameBtn');
+    const rollDiceBtn = document.getElementById('rollDiceBtn');
+    const readPositionsBtn = document.getElementById('readPositionsBtn');
+    const modeToggleBtn = document.getElementById('modeToggleBtn');
+    const sfxToggleBtn = document.getElementById('sfxToggleBtn');
+    const bgmToggleBtn = document.getElementById('bgmToggleBtn');
+    const startLangSelect = document.getElementById('startLangSelect');
+    const gameLangSelect = document.getElementById('gameLangSelect');
+    const bgmPlayerEl = document.getElementById('bgmPlayer');
+    const cardP1 = document.getElementById('cardP1');
+    const cardP2 = document.getElementById('cardP2');
+    const posTextP1 = document.getElementById('posTextP1');
+    const posTextP2 = document.getElementById('posTextP2');
+    const roundBadgeText = document.getElementById('roundBadgeText');
+    const finalChancePill = document.getElementById('finalChancePill');
+    const firstTagP1 = document.getElementById('firstTagP1');
+    const firstTagP2 = document.getElementById('firstTagP2');
+
+    // ================= 多语言支持（16 语种，自动检测，未知默认英语） =================
+    const SUPPORTED_LANGS = ['zh', 'en', 'ru', 'de', 'fr', 'pt', 'es', 'ja', 'ko', 'el', 'hi', 'vi', 'th', 'ar', 'tr', 'nl'];
+    let currentLang = 'en';
+
+    function resolveLangCode(raw) {
+      if (!raw || typeof raw !== 'string') return null;
+      const base = raw.toLowerCase().split(/[-_]/)[0];
+      if (SUPPORTED_LANGS.includes(base) && typeof I18N_DATA !== 'undefined' && I18N_DATA[base]) {
+        return base;
+      }
+      return null;
+    }
+
+    function detectInitialLanguage() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const forced = resolveLangCode(params.get('lang'));
+        if (forced) return forced;
+      } catch (_) {}
+
+      const prefs = (Array.isArray(navigator.languages) && navigator.languages.length > 0)
+        ? navigator.languages
+        : [navigator.language || navigator.userLanguage || 'en'];
+      for (const item of prefs) {
+        const hit = resolveLangCode(item);
+        if (hit) return hit;
+      }
+      return 'en';
+    }
+
+    function L() {
+      return (typeof I18N_DATA !== 'undefined' && I18N_DATA[currentLang]) || I18N_DATA.en;
+    }
+
+    function t(key, vars = {}) {
+      const dict = L();
+      let str = dict[key];
+      if (str === undefined) str = I18N_DATA.en[key] || '';
+      if (typeof str !== 'string') return str;
+      return str.replace(/\{([a-zA-Z0-9_]+)\}/g, (_, k) => (vars[k] !== undefined ? String(vars[k]) : `{${k}}`));
+    }
+
+    function populateLangSelectors() {
+      if (typeof I18N_DATA === 'undefined') return;
+      [startLangSelect, gameLangSelect].forEach(sel => {
+        if (!sel || sel.options.length > 0) return;
+        SUPPORTED_LANGS.forEach(code => {
+          const opt = document.createElement('option');
+          opt.value = code;
+          opt.textContent = I18N_DATA[code].langName;
+          sel.appendChild(opt);
+        });
+      });
+    }
+
+    function renderListItems(ulEl, items) {
+      if (!ulEl || !Array.isArray(items)) return;
+      ulEl.innerHTML = '';
+      items.forEach(text => {
+        const li = document.createElement('li');
+        li.textContent = text;
+        ulEl.appendChild(li);
+      });
+    }
+
+    function applyLanguage(langCode, announce = false) {
+      currentLang = resolveLangCode(langCode) || 'en';
+      const d = L();
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = d.dir === 'rtl' ? 'rtl' : 'ltr';
+      document.title = d.pageTitle;
+
+      populateLangSelectors();
+      if (startLangSelect) startLangSelect.value = currentLang;
+      if (gameLangSelect) gameLangSelect.value = currentLang;
+
+      document.getElementById('startLangLabel').textContent = d.langLabel;
+      document.getElementById('gameLangLabel').textContent = d.langLabel;
+      if (startLangSelect) startLangSelect.setAttribute('aria-label', d.langLabel);
+      if (gameLangSelect) gameLangSelect.setAttribute('aria-label', d.langLabel);
+
+      // 起始页
+      document.getElementById('coverEmblem').textContent = d.coverEmblem;
+      document.getElementById('coverTitle').textContent = d.coverTitle;
+      document.getElementById('coverSubtitle').textContent = d.coverSubtitle;
+      document.getElementById('intro-heading').textContent = d.introHeading;
+      document.getElementById('introBody').textContent = d.introBody;
+      document.getElementById('board-heading').textContent = d.boardHeading;
+      document.getElementById('boardP1').textContent = d.boardP1;
+      document.getElementById('boardP2').textContent = d.boardP2;
+      document.getElementById('rules-heading').textContent = d.rulesHeading;
+      renderListItems(document.getElementById('rulesList'), d.rulesList);
+      document.getElementById('author-heading').textContent = d.authorHeading;
+      document.getElementById('authorBody').textContent = d.authorBody;
+      document.getElementById('startHint').textContent = d.startHint;
+      startGameBtn.textContent = d.startBtn;
+      startGameBtn.setAttribute('aria-label', d.startBtnAria);
+
+      const fullAria = [
+        d.coverTitle,
+        `${d.introHeading}: ${d.introBody}`,
+        `${d.boardHeading}: ${d.boardP1} ${d.boardP2}`,
+        `${d.rulesHeading}: ${d.rulesList.join(' ')}`,
+        `${d.authorHeading}: ${d.authorBody}`,
+        d.startHint
+      ].join(' ');
+      startPage.setAttribute('aria-label', fullAria);
+
+      // 游戏页
+      document.getElementById('gameTitle').textContent = d.gameTitle;
+      document.getElementById('editionTag').textContent = d.editionTag;
+      document.getElementById('legendDot1').setAttribute('aria-label', d.p1LegendAria);
+      document.getElementById('legendText1').textContent = d.p1Legend;
+      document.getElementById('legendDot2').setAttribute('aria-label', d.p2LegendAria);
+      document.getElementById('legendText2').textContent = d.p2Legend;
+      document.getElementById('boardStage').setAttribute('aria-label', d.boardRegionAria);
+      document.getElementById('controlTray').setAttribute('aria-label', d.trayRegionAria);
+      boardEl.setAttribute('aria-label', d.boardGridAria);
+      document.getElementById('cardNameP1').textContent = d.p1Short;
+      document.getElementById('cardNameP2').textContent = d.p2Short;
+      firstTagP1.textContent = d.firstTag;
+      firstTagP2.textContent = d.firstTag;
+      finalChancePill.textContent = d.finalChanceBadge;
+
+      rollDiceBtn.textContent = d.btnRoll;
+      rollDiceBtn.title = d.tipRoll;
+      newGameBtn.textContent = d.btnNewGame;
+      newGameBtn.title = d.tipNewGame;
+      readPositionsBtn.textContent = d.btnReadPos;
+      readPositionsBtn.title = d.tipReadPos;
+      modeToggleBtn.title = d.tipMode;
+      sfxToggleBtn.title = d.tipSfx;
+      bgmToggleBtn.title = d.tipBgm;
+      if (startLangSelect) startLangSelect.title = d.tipLang;
+      if (gameLangSelect) gameLangSelect.title = d.tipLang;
+      document.getElementById('instructions-heading').textContent = d.instructionsHeading;
+      renderListItems(document.getElementById('instructionsList'), d.instructionsList);
+      document.getElementById('gameAuthorHeading').textContent = d.authorHeading;
+      document.getElementById('gameAuthorBody').textContent = d.authorBody;
+
+      // 弹窗
+      document.getElementById('modal-title').textContent = d.modeModalTitle;
+      document.getElementById('modeModalDesc').textContent = d.modeModalDesc;
+      document.getElementById('autoModeTitle').textContent = d.autoModeTitle;
+      document.getElementById('autoModeSub').textContent = d.autoModeSub;
+      autoModeBtn.setAttribute('aria-label', d.autoModeAria);
+      document.getElementById('manualModeTitle').textContent = d.manualModeTitle;
+      document.getElementById('manualModeSub').textContent = d.manualModeSub;
+      manualModeBtn.setAttribute('aria-label', d.manualModeAria);
+      document.getElementById('dice-input-title').textContent = d.diceModalTitle;
+      document.getElementById('diceModalDesc').textContent = d.diceModalDesc;
+      diceInput.setAttribute('aria-label', d.diceInputAria);
+      confirmDiceBtn.textContent = d.btnConfirm;
+      cancelDiceBtn.textContent = d.btnCancel;
+
+      updateModeToggleLabel();
+      AudioManager.refreshLabels();
+      setDiceVisual(lastRollValue, false);
+      createBoard();
+      updatePositions();
+
+      if (!gameStarted && statusEl.textContent.trim() !== '') {
+        statusEl.textContent = d.statusInit;
+      }
+      if (announce && gamePage.style.display !== 'none') {
+        updateStatus(d.statusLangChanged);
+      }
+    }
+
+    // ================= 蛇与梯子配置（8 梯 6 蛇均衡零交叉布局，平均约 20 轮，大幅降低超长拖沓） =================
+    const snakesAndLadders = {
+      // 8 条梯子 (起点 -> 终点)
+      3: 38,
+      9: 31,
+      20: 41,
+      26: 55,
+      44: 84,
+      51: 71,
+      62: 81,
+      76: 96,
+      // 6 条蛇 (蛇头 -> 蛇尾，避开 97-99 终点陷阱)
+      36: 17,
+      48: 28,
+      59: 39,
+      67: 47,
+      88: 69,
+      94: 75
+    };
+
+    const ladderEnds = {};
+    const snakeTails = {};
+    const snakeHeadsOrdered = [];
+    for (const [sStr, e] of Object.entries(snakesAndLadders)) {
+      const s = parseInt(sStr, 10);
+      if (e > s) {
+        ladderEnds[e] = s;
+      } else {
+        snakeTails[e] = s;
+        snakeHeadsOrdered.push(s);
+      }
+    }
+    snakeHeadsOrdered.sort((a, b) => a - b);
+
+    const snakePalettes = [
+      { body: '#b83c2c', belly: '#df9c73', dark: '#7c2117' },
+      { body: '#9b4a26', belly: '#deb47b', dark: '#612b13' },
+      { body: '#a8343a', belly: '#e4a798', dark: '#6d1b20' },
+      { body: '#8f4f28', belly: '#d9b578', dark: '#5b3015' },
+      { body: '#ba3e2a', belly: '#ebb17e', dark: '#772215' },
+      { body: '#963143', belly: '#e3a6b0', dark: '#5c1824' }
+    ];
+
+    // ================= 游戏状态 =================
+    let gamesPlayed = 0;
+    let firstPlayer = 1;
+    let secondPlayer = 2;
+    let currentPlayer = 1;
+    let roundNumber = 1;
+    let finalChancePending = false;
+    let gameResult = null; // null | 'p1' | 'p2' | 'draw'
+    let positions = { 1: 1, 2: 1 };
+    let gameStarted = false;
+    let selectedDiceMode = null; // 'auto' | 'manual'
+    let pendingManualMove = null; // { startPos, diceValue, landPos, finalPos, bounced, specialType, specialFrom }
+    let manualValidationActive = false;
+    let lastRollValue = null;
+
+    let isAnimating = false;
+    let animationSeq = 0;
+    let activeHighlight = null; // { from: number, to: number, type: 'ladder' | 'snake' }
+    let cubeSpinTurns = 0;
+
+    // 密码学无偏随机数，保证 1-6 与先手抽取严格等概率
+    function rollFairDie() {
+      if (window.crypto && window.crypto.getRandomValues) {
+        const limit = Math.floor(0x100000000 / 6) * 6;
+        const arr = new Uint32Array(1);
+        while (true) {
+          window.crypto.getRandomValues(arr);
+          if (arr[0] < limit) return (arr[0] % 6) + 1;
+        }
+      }
+      return Math.floor(Math.random() * 6) + 1;
+    }
+
+    function pickFairBit() {
+      if (window.crypto && window.crypto.getRandomValues) {
+        const arr = new Uint32Array(1);
+        window.crypto.getRandomValues(arr);
+        return (arr[0] & 1) === 1;
+      }
+      return Math.random() < 0.5;
+    }
+
+    // ================= 音频引擎（真实录音 + 物理建模兜底 + 恒定温和背景音乐） =================
+    const AudioManager = (() => {
+      let audioCtx = null;
+      const buffers = {};
+      const decodePromises = {};
+      let sfxEnabled = true;
+      let bgmEnabled = true;
+      let bgmAudio = null;
+      let bgmStarted = false;
+      let bgmWantAutoplay = false;
+      let gestureUnlockBound = false;
+      const BGM_BASE_VOL = 0.14;
+      let bgmTargetVol = 0;
+      let bgmFadeRaf = null;
+
+      function ensureContext() {
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (Ctx) audioCtx = new Ctx();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => {});
+        }
+        return audioCtx;
+      }
+
+      function dataUriToArrayBuffer(uri) {
+        const idx = uri.indexOf(',');
+        const b64 = idx >= 0 ? uri.slice(idx + 1) : uri;
+        const bin = atob(b64);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) {
+          bytes[i] = bin.charCodeAt(i);
+        }
+        return bytes.buffer;
+      }
+
+      async function decodeKey(key) {
+        if (buffers[key]) return buffers[key];
+        if (decodePromises[key]) return decodePromises[key];
+        const ctx = ensureContext();
+        if (!ctx || typeof EMBEDDED_AUDIO === 'undefined' || !EMBEDDED_AUDIO[key]) {
+          return null;
+        }
+        decodePromises[key] = (async () => {
+          try {
+            const ab = dataUriToArrayBuffer(EMBEDDED_AUDIO[key]);
+            const decoded = await ctx.decodeAudioData(ab);
+            buffers[key] = decoded;
+            return decoded;
+          } catch (_) {
+            return null;
+          }
+        })();
+        return decodePromises[key];
+      }
+
+      function init() {
+        ensureContext();
+        const sfxKeys = [
+          'diceRoll', 'pieceStep', 'bounce', 'ladderClimb',
+          'snakeSlide', 'gameStart', 'uiConfirm', 'uiError', 'winFanfare'
+        ];
+        sfxKeys.forEach(k => decodeKey(k));
+        initBgm();
+      }
+
+      function initBgm() {
+        if (bgmAudio) return;
+        if (bgmPlayerEl) {
+          bgmAudio = bgmPlayerEl;
+        } else if (typeof EMBEDDED_AUDIO !== 'undefined' && EMBEDDED_AUDIO.bgm) {
+          bgmAudio = new Audio();
+        }
+        if (!bgmAudio) return;
+        if (!bgmAudio.src && typeof EMBEDDED_AUDIO !== 'undefined' && EMBEDDED_AUDIO.bgm) {
+          bgmAudio.src = EMBEDDED_AUDIO.bgm;
+        }
+        bgmAudio.loop = true;
+        bgmAudio.preload = 'auto';
+        bgmAudio.volume = 0.13;
+        bgmAudio.addEventListener('playing', () => {
+          bgmStarted = true;
+          bgmWantAutoplay = false;
+          setBgmTarget(BGM_BASE_VOL);
+        });
+        bgmAudio.addEventListener('canplaythrough', () => {
+          if (bgmWantAutoplay && bgmEnabled && bgmAudio.paused) {
+            tryPlayBgm();
+          }
+        });
+      }
+
+      function tryPlayBgm() {
+        if (!bgmAudio || !bgmEnabled) return;
+        if (!bgmAudio.paused) {
+          bgmStarted = true;
+          bgmWantAutoplay = false;
+          setBgmTarget(BGM_BASE_VOL);
+          return;
+        }
+        bgmAudio.volume = Math.max(0.06, bgmAudio.volume || 0.13);
+        const p = bgmAudio.play();
+        if (p && typeof p.then === 'function') {
+          p.then(() => {
+            bgmStarted = true;
+            bgmWantAutoplay = false;
+            setBgmTarget(BGM_BASE_VOL);
+          }).catch(() => {
+            bindGestureUnlock();
+          });
+        }
+      }
+
+      function stepBgmFade() {
+        if (!bgmAudio) return;
+        const diff = bgmTargetVol - bgmAudio.volume;
+        if (Math.abs(diff) < 0.004) {
+          bgmAudio.volume = bgmTargetVol;
+          if (bgmTargetVol === 0 && !bgmEnabled && !bgmAudio.paused) {
+            bgmAudio.pause();
+          }
+          bgmFadeRaf = null;
+          return;
+        }
+        bgmAudio.volume = Math.max(0, Math.min(1, bgmAudio.volume + diff * 0.14));
+        bgmFadeRaf = requestAnimationFrame(stepBgmFade);
+      }
+
+      function setBgmTarget(vol) {
+        bgmTargetVol = vol;
+        if (!bgmFadeRaf) {
+          bgmFadeRaf = requestAnimationFrame(stepBgmFade);
+        }
+      }
+
+      function bindGestureUnlock() {
+        if (gestureUnlockBound) return;
+        gestureUnlockBound = true;
+        const events = ['keydown', 'keyup', 'pointerdown', 'pointerup', 'mousedown', 'touchstart', 'click'];
+        const unlock = () => {
+          if (bgmWantAutoplay && bgmEnabled) {
+            init();
+            tryPlayBgm();
+          }
+          if (bgmStarted || !bgmWantAutoplay || !bgmEnabled) {
+            events.forEach(ev => window.removeEventListener(ev, unlock, true));
+            gestureUnlockBound = false;
+          }
+        };
+        events.forEach(ev => window.addEventListener(ev, unlock, { capture: true, passive: true }));
+      }
+
+      function startBgmIfNeeded() {
+        initBgm();
+        if (!bgmAudio || !bgmEnabled) return;
+        bgmWantAutoplay = true;
+        tryPlayBgm();
+      }
+
+      function startBgmOnEntry() {
+        bgmWantAutoplay = true;
+        initBgm();
+        tryPlayBgm();
+        bindGestureUnlock();
+      }
+
+      function playFallbackSynth(key) {
+        const ctx = ensureContext();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const makeTap = (freq, start, dur, vol = 0.14) => {
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, start);
+          osc.frequency.exponentialRampToValueAtTime(Math.max(70, freq * 0.45), start + dur);
+          g.gain.setValueAtTime(vol, start);
+          g.gain.exponentialRampToValueAtTime(0.001, start + dur);
+          osc.connect(g);
+          g.connect(ctx.destination);
+          osc.start(start);
+          osc.stop(start + dur);
+        };
+
+        if (key === 'pieceStep' || key === 'uiConfirm') {
+          makeTap(340, now, 0.08, 0.14);
+        } else if (key === 'bounce') {
+          makeTap(260, now, 0.09, 0.14);
+          makeTap(320, now + 0.11, 0.08, 0.11);
+        } else if (key === 'diceRoll') {
+          [0, 0.09, 0.19, 0.31, 0.43].forEach((t, idx) => makeTap(300 + idx * 35, now + t, 0.06, 0.12 - idx * 0.015));
+        } else if (key === 'ladderClimb') {
+          [320, 360, 410, 460, 520].forEach((f, idx) => makeTap(f, now + idx * 0.14, 0.12, 0.13));
+        } else if (key === 'snakeSlide') {
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(360, now);
+          osc.frequency.exponentialRampToValueAtTime(140, now + 0.55);
+          g.gain.setValueAtTime(0.11, now);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.55);
+          osc.connect(g);
+          g.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.56);
+        } else if (key === 'uiError') {
+          makeTap(160, now, 0.18, 0.15);
+        } else {
+          [261.6, 329.6, 392.0, 523.2].forEach((f, idx) => makeTap(f, now + idx * 0.11, 0.32, 0.1));
+        }
+      }
+
+      async function playSfx(key, opts = {}) {
+        if (!sfxEnabled) return;
+        const ctx = ensureContext();
+        if (!ctx) return;
+
+        const buf = await decodeKey(key);
+        if (!buf) {
+          playFallbackSynth(key);
+          return;
+        }
+        try {
+          const src = ctx.createBufferSource();
+          src.buffer = buf;
+          if (opts.rate) src.playbackRate.value = opts.rate;
+          const gain = ctx.createGain();
+          const defaultVolumes = {
+            diceRoll: 0.72,
+            pieceStep: 0.52,
+            bounce: 0.60,
+            ladderClimb: 0.72,
+            snakeSlide: 0.68,
+            gameStart: 0.64,
+            uiConfirm: 0.55,
+            uiError: 0.58,
+            winFanfare: 0.78
+          };
+          gain.gain.value = opts.volume !== undefined ? opts.volume : (defaultVolumes[key] ?? 0.65);
+          src.connect(gain);
+          gain.connect(ctx.destination);
+          src.start();
+        } catch (_) {
+          playFallbackSynth(key);
+        }
+      }
+
+      function refreshLabels() {
+        if (typeof I18N_DATA === 'undefined') return;
+        sfxToggleBtn.setAttribute('aria-pressed', String(sfxEnabled));
+        sfxToggleBtn.textContent = sfxEnabled ? t('btnSfxOn') : t('btnSfxOff');
+        bgmToggleBtn.setAttribute('aria-pressed', String(bgmEnabled));
+        bgmToggleBtn.textContent = bgmEnabled ? t('btnBgmOn') : t('btnBgmOff');
+      }
+
+      function toggleSfx() {
+        sfxEnabled = !sfxEnabled;
+        refreshLabels();
+        if (sfxEnabled) playSfx('uiConfirm');
+        if (gamePage.style.display !== 'none') {
+          updateStatus(sfxEnabled ? t('statusSfxOn') : t('statusSfxOff'));
+        }
+      }
+
+      function toggleBgm() {
+        bgmEnabled = !bgmEnabled;
+        refreshLabels();
+        initBgm();
+        if (bgmEnabled) {
+          bgmWantAutoplay = true;
+          startBgmIfNeeded();
+          if (bgmAudio && !bgmAudio.paused) setBgmTarget(BGM_BASE_VOL);
+        } else if (bgmAudio) {
+          bgmWantAutoplay = false;
+          setBgmTarget(0);
+        }
+        if (gamePage.style.display !== 'none') {
+          updateStatus(bgmEnabled ? t('statusBgmOn') : t('statusBgmOff'));
+        }
+      }
+
+      async function getDiagnostics() {
+        ensureContext();
+        const keys = [
+          'diceRoll', 'pieceStep', 'bounce', 'ladderClimb',
+          'snakeSlide', 'gameStart', 'uiConfirm', 'uiError', 'winFanfare'
+        ];
+        const decoded = {};
+        for (const k of keys) {
+          const b = await decodeKey(k);
+          decoded[k] = b ? Number(b.duration.toFixed(3)) : 0;
+        }
+        initBgm();
+        return {
+          sfxDecoded: decoded,
+          bgmReadyState: bgmAudio ? bgmAudio.readyState : -1,
+          bgmHasSrc: Boolean(bgmAudio && bgmAudio.src),
+          bgmPaused: bgmAudio ? bgmAudio.paused : true,
+          bgmVolume: bgmAudio ? Number(bgmAudio.volume.toFixed(3)) : 0,
+          bgmTargetVol,
+          bgmWantAutoplay,
+          sfxEnabled,
+          bgmEnabled
+        };
+      }
+
+      return { init, startBgmIfNeeded, startBgmOnEntry, playSfx, toggleSfx, toggleBgm, refreshLabels, getDiagnostics };
+    })();
+
+    // ================= 坐标与路径纯函数 =================
+    function prefersReducedMotion() {
+      return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    }
+
+    function getCellRowCol(num) {
+      const band = Math.floor((num - 1) / 10);
+      const row = 9 - band;
+      let col = (num - 1) % 10;
+      if (band % 2 === 1) col = 9 - col;
+      return { row, col };
+    }
+
+    // Canvas 逻辑尺寸固定为 1280x1280（2x DPR 锐利绘制），中心点精确对齐每个实际 TD 格子中心
+    function getCellCenter(num) {
+      const { row, col } = getCellRowCol(num);
+      const td = document.getElementById(`cell-${num}`);
+      const bwRect = boardWrapper ? boardWrapper.getBoundingClientRect() : null;
+      if (td && bwRect && bwRect.width > 0 && bwRect.height > 0) {
+        const tdRect = td.getBoundingClientRect();
+        const cx = ((tdRect.left + tdRect.width / 2 - bwRect.left) / bwRect.width) * 1280;
+        const cy = ((tdRect.top + tdRect.height / 2 - bwRect.top) / bwRect.height) * 1280;
+        return { x: cx, y: cy, row, col };
+      }
+      const step = 128;
+      return {
+        x: col * step + step / 2,
+        y: row * step + step / 2,
+        row,
+        col
+      };
+    }
+
+    function getCellPercent(num) {
+      const td = document.getElementById(`cell-${num}`);
+      const bwRect = boardWrapper ? boardWrapper.getBoundingClientRect() : null;
+      if (td && bwRect && bwRect.width > 0 && bwRect.height > 0) {
+        const tdRect = td.getBoundingClientRect();
+        return {
+          leftPct: ((tdRect.left + tdRect.width / 2 - bwRect.left) / bwRect.width) * 100,
+          topPct: ((tdRect.top + tdRect.height / 2 - bwRect.top) / bwRect.height) * 100
+        };
+      }
+      const { row, col } = getCellRowCol(num);
+      return {
+        leftPct: col * 10 + 5,
+        topPct: row * 10 + 5
+      };
+    }
+
+    // 蛇身三次贝塞尔曲线控制点及任意 t 点位置（Canvas 绘图与棋子滑落动画共用同一数学轨迹）
+    function getSnakeGeometry(s, e, index) {
+      const dx = e.x - s.x;
+      const dy = e.y - s.y;
+      const dist = Math.hypot(dx, dy);
+      const ux = dx / dist;
+      const uy = dy / dist;
+      const nx = -uy;
+      const ny = ux;
+      const dir = index % 2 === 0 ? 1 : -1;
+      const amp = Math.min(84, Math.max(36, dist * 0.23)) * dir;
+
+      const cp1 = {
+        x: s.x + dx * 0.30 + nx * amp,
+        y: s.y + dy * 0.30 + ny * amp
+      };
+      const cp2 = {
+        x: s.x + dx * 0.72 - nx * amp * 0.92,
+        y: s.y + dy * 0.72 - ny * amp * 0.92
+      };
+      return { cp1, cp2 };
+    }
+
+    function getCubicBezierPoint(p0, p1, p2, p3, t) {
+      const u = 1 - t;
+      return {
+        x: u * u * u * p0.x + 3 * u * u * t * p1.x + 3 * u * t * t * p2.x + t * t * t * p3.x,
+        y: u * u * u * p0.y + 3 * u * u * t * p1.y + 3 * u * t * t * p2.y + t * t * t * p3.y
+      };
+    }
+
+    function getCubicBezierTangent(p0, p1, p2, p3, t) {
+      const u = 1 - t;
+      return {
+        x: 3 * u * u * (p1.x - p0.x) + 6 * u * t * (p2.x - p1.x) + 3 * t * t * (p3.x - p2.x),
+        y: 3 * u * u * (p1.y - p0.y) + 6 * u * t * (p2.y - p1.y) + 3 * t * t * (p3.y - p2.y)
+      };
+    }
+
+    function getSnakePathPoint(headNum, t) {
+      const tailNum = snakesAndLadders[headNum];
+      const idx = snakeHeadsOrdered.indexOf(headNum);
+      const s = getCellCenter(headNum);
+      const e = getCellCenter(tailNum);
+      const { cp1, cp2 } = getSnakeGeometry(s, e, idx >= 0 ? idx : 0);
+      return getCubicBezierPoint(s, cp1, cp2, e, t);
+    }
+
+    // ================= Canvas 立体木梯与彩绘鳞纹蛇绘制 =================
+    function drawConnections() {
+      ctx.clearRect(0, 0, canvasEl.width, canvasEl.height);
+
+      for (const [startStr, end] of Object.entries(snakesAndLadders)) {
+        const start = parseInt(startStr, 10);
+        const s = getCellCenter(start);
+        const e = getCellCenter(end);
+        const isLit = activeHighlight && activeHighlight.from === start && activeHighlight.to === end;
+        if (end > start) {
+          drawLadder(s, e, isLit);
+        } else {
+          const idx = snakeHeadsOrdered.indexOf(start);
+          drawSnake(s, e, idx >= 0 ? idx : 0, isLit);
+        }
+      }
+    }
+
+    function drawLadder(s, e, isHighlighted) {
+      const dx = e.x - s.x;
+      const dy = e.y - s.y;
+      const len = Math.hypot(dx, dy);
+      const ux = dx / len;
+      const uy = dy / len;
+      const px = -uy;
+      const py = ux;
+      const railGap = 16;
+      const overhang = 10;
+      const sx = s.x - ux * overhang;
+      const sy = s.y - uy * overhang;
+      const ex = e.x + ux * overhang;
+      const ey = e.y + uy * overhang;
+
+      ctx.save();
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+
+      if (isHighlighted) {
+        ctx.shadowColor = 'rgba(236, 199, 116, 0.92)';
+        ctx.shadowBlur = 24;
+      } else {
+        ctx.shadowColor = 'rgba(26, 14, 7, 0.34)';
+        ctx.shadowBlur = 10;
+        ctx.shadowOffsetX = 4;
+        ctx.shadowOffsetY = 6;
+      }
+
+      // 横档先绘制于双轨下方，营造真实榫卯穿插感
+      const rungHalf = railGap + 4;
+      const rungSpacing = 36;
+      for (let d = 24; d < len - 18; d += rungSpacing) {
+        const rx = s.x + ux * d;
+        const ry = s.y + uy * d;
+        ctx.strokeStyle = '#6f4722';
+        ctx.lineWidth = 10;
+        ctx.beginPath();
+        ctx.moveTo(rx - px * rungHalf, ry - py * rungHalf);
+        ctx.lineTo(rx + px * rungHalf, ry + py * rungHalf);
+        ctx.stroke();
+
+        ctx.strokeStyle = '#e1b567';
+        ctx.lineWidth = 5;
+        ctx.beginPath();
+        ctx.moveTo(rx - px * (rungHalf - 1), ry - py * (rungHalf - 1) - 1);
+        ctx.lineTo(rx + px * (rungHalf - 1), ry + py * (rungHalf - 1) - 1);
+        ctx.stroke();
+      }
+
+      // 左右双木轨（柚木色 + 浅木高光 + 翡翠镶边）
+      [-1, 1].forEach(side => {
+        const ox = px * railGap * side;
+        const oy = py * railGap * side;
+        ctx.strokeStyle = '#1b473a';
+        ctx.lineWidth = 13;
+        ctx.beginPath();
+        ctx.moveTo(sx + ox, sy + oy);
+        ctx.lineTo(ex + ox, ey + oy);
+        ctx.stroke();
+
+        ctx.strokeStyle = isHighlighted ? '#379c84' : '#217764';
+        ctx.lineWidth = 9;
+        ctx.beginPath();
+        ctx.moveTo(sx + ox, sy + oy);
+        ctx.lineTo(ex + ox, ey + oy);
+        ctx.stroke();
+
+        ctx.strokeStyle = 'rgba(243, 217, 152, 0.48)';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.moveTo(sx + ox - 1.5, sy + oy - 1.5);
+        ctx.lineTo(ex + ox - 1.5, ey + oy - 1.5);
+        ctx.stroke();
+      });
+
+      // 横档两侧黄铜铆钉
+      ctx.shadowColor = 'transparent';
+      for (let d = 24; d < len - 18; d += rungSpacing) {
+        const rx = s.x + ux * d;
+        const ry = s.y + uy * d;
+        [-1, 1].forEach(side => {
+          const jx = rx + px * railGap * side;
+          const jy = ry + py * railGap * side;
+          ctx.fillStyle = '#f3d282';
+          ctx.beginPath();
+          ctx.arc(jx, jy, 2.8, 0, Math.PI * 2);
+          ctx.fill();
+        });
+      }
+
+      // 起止点铜环标识
+      ctx.fillStyle = '#156c5d';
+      ctx.strokeStyle = '#f3d282';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, 10, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = '#d4a448';
+      ctx.strokeStyle = '#472b1b';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.arc(e.x, e.y, 9, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.restore();
+    }
+
+    function drawSnake(s, e, index, isHighlighted) {
+      const palette = snakePalettes[index % snakePalettes.length];
+      const { cp1, cp2 } = getSnakeGeometry(s, e, index);
+      const samples = 44;
+
+      ctx.save();
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+
+      if (isHighlighted) {
+        ctx.shadowColor = 'rgba(255, 198, 120, 0.92)';
+        ctx.shadowBlur = 24;
+      } else {
+        ctx.shadowColor = 'rgba(30, 12, 6, 0.34)';
+        ctx.shadowBlur = 11;
+        ctx.shadowOffsetX = 4;
+        ctx.shadowOffsetY = 6;
+      }
+
+      // 渐变粗细蛇身（分小段拟合，实现头粗尾细自然收尖）
+      for (let i = 0; i < samples; i++) {
+        const t0 = i / samples;
+        const t1 = (i + 1) / samples;
+        const p0 = getCubicBezierPoint(s, cp1, cp2, e, t0);
+        const p1 = getCubicBezierPoint(s, cp1, cp2, e, t1);
+        const width = 26 * (1 - t0 * 0.72);
+
+        ctx.strokeStyle = palette.dark;
+        ctx.lineWidth = width + 4;
+        ctx.beginPath();
+        ctx.moveTo(p0.x, p0.y);
+        ctx.lineTo(p1.x, p1.y);
+        ctx.stroke();
+      }
+
+      ctx.shadowColor = 'transparent';
+      for (let i = 0; i < samples; i++) {
+        const t0 = i / samples;
+        const t1 = (i + 1) / samples;
+        const p0 = getCubicBezierPoint(s, cp1, cp2, e, t0);
+        const p1 = getCubicBezierPoint(s, cp1, cp2, e, t1);
+        const width = 24 * (1 - t0 * 0.72);
+
+        ctx.strokeStyle = isHighlighted ? '#db5a46' : palette.body;
+        ctx.lineWidth = width;
+        ctx.beginPath();
+        ctx.moveTo(p0.x, p0.y);
+        ctx.lineTo(p1.x, p1.y);
+        ctx.stroke();
+      }
+
+      // 彩绘菱形/月牙鳞纹与脊背高光
+      for (let t = 0.08; t < 0.90; t += 0.075) {
+        const p = getCubicBezierPoint(s, cp1, cp2, e, t);
+        const tan = getCubicBezierTangent(s, cp1, cp2, e, t);
+        const angle = Math.atan2(tan.y, tan.x);
+        const r = Math.max(3, 8.2 * (1 - t * 0.65));
+
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(angle);
+        ctx.fillStyle = palette.belly;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, r * 1.15, r * 0.68, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // 尾尖铜色收尾
+      ctx.fillStyle = palette.dark;
+      ctx.beginPath();
+      ctx.arc(e.x, e.y, 7, 0, Math.PI * 2);
+      ctx.fill();
+
+      // 按蛇头切线方向朝向绘制立体彩绘蛇头（朝向来路反方向抬头）
+      const headTan = getCubicBezierTangent(s, cp1, cp2, e, 0.02);
+      const headAngle = Math.atan2(-headTan.y, -headTan.x);
+
+      ctx.save();
+      ctx.translate(s.x, s.y);
+      ctx.rotate(headAngle);
+
+      // 细腻分叉信子
+      ctx.strokeStyle = '#e55447';
+      ctx.lineWidth = 2.6;
+      ctx.beginPath();
+      ctx.moveTo(16, 0);
+      ctx.lineTo(27, 0);
+      ctx.lineTo(32, -4.5);
+      ctx.moveTo(27, 0);
+      ctx.lineTo(32, 4.5);
+      ctx.stroke();
+
+      // 立体蛇头轮廓
+      ctx.fillStyle = palette.dark;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, 21, 16, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = isHighlighted ? '#de5844' : palette.body;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, 18.5, 13.8, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // 眉弓与琥珀色眼睛
+      [-1, 1].forEach(side => {
+        ctx.fillStyle = '#fff5df';
+        ctx.beginPath();
+        ctx.ellipse(6, side * 6.5, 4.8, 3.6, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#24150d';
+        ctx.beginPath();
+        ctx.ellipse(7, side * 6.5, 2.2, 2.8, 0, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      // 头顶高光点
+      ctx.fillStyle = 'rgba(255, 232, 200, 0.42)';
+      ctx.beginPath();
+      ctx.ellipse(-4, -3, 7, 3.5, -0.2, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.restore();
+      ctx.restore();
+    }
+
+    // ================= 棋盘 DOM 生成与状态更新 =================
+    function getFullCellLabel(num) {
+      let label = t('cellNum', { n: num });
+      if (num === 1) {
+        label = t('cellStart');
+      } else if (num === 100) {
+        label = t('cellEnd');
+      } else if (Object.prototype.hasOwnProperty.call(snakesAndLadders, num)) {
+        const target = snakesAndLadders[num];
+        label = target > num
+          ? t('cellLadderStart', { n: num, target })
+          : t('cellSnakeHead', { n: num, target });
+      }
+      if (Object.prototype.hasOwnProperty.call(ladderEnds, num)) {
+        label += t('cellLadderEndSuffix', { from: ladderEnds[num] });
+      }
+      if (Object.prototype.hasOwnProperty.call(snakeTails, num)) {
+        label += t('cellSnakeTailSuffix', { from: snakeTails[num] });
+      }
+      return label;
+    }
+
+    function createBoard() {
+      const boardBg = document.getElementById('boardBg');
+      boardBg.innerHTML = '';
+      boardEl.innerHTML = '';
+      for (let r = 0; r < 10; r++) {
+        const tr = document.createElement('tr');
+        tr.setAttribute('role', 'row');
+        const rowNum = 9 - r;
+
+        for (let c = 0; c < 10; c++) {
+          const num = rowNum % 2 === 0 ? rowNum * 10 + c + 1 : rowNum * 10 + (9 - c) + 1;
+          const bgCell = document.createElement('div');
+          bgCell.className = 'bg-cell' + ((r + c) % 2 === 1 ? ' alt' : '');
+
+          const td = document.createElement('td');
+          td.setAttribute('role', 'gridcell');
+          td.setAttribute('tabindex', '0');
+          td.id = `cell-${num}`;
+          td.dataset.cellNum = String(num);
+
+          const numSpan = document.createElement('span');
+          numSpan.className = 'cell-num';
+          numSpan.textContent = num;
+          td.appendChild(numSpan);
+
+          if (num === 1) {
+            td.classList.add('start');
+            bgCell.classList.add('start');
+            const badge = document.createElement('span');
+            badge.className = 'cell-badge';
+            badge.setAttribute('aria-hidden', 'true');
+            badge.textContent = t('badgeStart');
+            td.appendChild(badge);
+          } else if (num === 100) {
+            td.classList.add('end');
+            bgCell.classList.add('end');
+            const badge = document.createElement('span');
+            badge.className = 'cell-badge';
+            badge.setAttribute('aria-hidden', 'true');
+            badge.textContent = t('badgeEnd');
+            td.appendChild(badge);
+          } else if (Object.prototype.hasOwnProperty.call(snakesAndLadders, num)) {
+            const target = snakesAndLadders[num];
+            const kind = target > num ? 'ladder' : 'snake';
+            td.classList.add(kind);
+            bgCell.classList.add(kind);
+          }
+
+          const tokensDiv = document.createElement('div');
+          tokensDiv.className = 'cell-tokens';
+          tokensDiv.id = `tokens-${num}`;
+          td.appendChild(tokensDiv);
+
+          td.setAttribute('aria-label', getFullCellLabel(num));
+          tr.appendChild(td);
+          boardBg.appendChild(bgCell);
+        }
+        boardEl.appendChild(tr);
+      }
+
+      drawConnections();
+    }
+
+    function updatePlayerCards() {
+      posTextP1.textContent = t('cellPosText', { n: positions[1] });
+      posTextP2.textContent = t('cellPosText', { n: positions[2] });
+      cardP1.classList.toggle('active', gameStarted && currentPlayer === 1);
+      cardP2.classList.toggle('active', gameStarted && currentPlayer === 2);
+      firstTagP1.classList.toggle('is-visible', firstPlayer === 1);
+      firstTagP2.classList.toggle('is-visible', firstPlayer === 2);
+      const firstColor = firstPlayer === 1 ? t('p1Color') : t('p2Color');
+      roundBadgeText.textContent = t('roundBadge', { round: roundNumber, color: firstColor });
+      finalChancePill.classList.toggle('is-visible', finalChancePending);
+    }
+
+    function updatePositions() {
+      for (let i = 1; i <= 100; i++) {
+        const cell = document.getElementById(`cell-${i}`);
+        if (!cell) continue;
+        cell.setAttribute('aria-label', getFullCellLabel(i));
+        const container = document.getElementById(`tokens-${i}`);
+        if (container) container.innerHTML = '';
+      }
+
+      for (let p = 1; p <= 2; p++) {
+        const pos = positions[p];
+        const container = document.getElementById(`tokens-${pos}`);
+        const cell = document.getElementById(`cell-${pos}`);
+        if (!container || !cell) continue;
+
+        const token = document.createElement('span');
+        token.className = `player-token player${p}`;
+        token.id = `static-token-p${p}`;
+        token.setAttribute('aria-label', t('tokenAria', { p }));
+        container.appendChild(token);
+
+        const currentLabel = cell.getAttribute('aria-label') || t('cellNum', { n: pos });
+        const color = p === 1 ? t('p1Color') : t('p2Color');
+        cell.setAttribute('aria-label', `${currentLabel}${t('cellPlayerSuffix', { color })}`);
+      }
+
+      updatePlayerCards();
+    }
+
+    let statusDupToggle = false;
+    let lastRawStatus = '';
+    let announceTimer = null;
+
+    function updateStatus(message, isError = false) {
+      if (announceTimer) {
+        clearTimeout(announceTimer);
+        announceTimer = null;
+      }
+      statusEl.classList.remove('is-error');
+      let output = message;
+      if (message === lastRawStatus) {
+        statusDupToggle = !statusDupToggle;
+        output = statusDupToggle ? `${message}\u200B` : message;
+      } else {
+        lastRawStatus = message;
+        statusDupToggle = false;
+      }
+      statusEl.textContent = output;
+      if (isError) {
+        void statusEl.offsetWidth;
+        statusEl.classList.add('is-error');
+      }
+    }
+
+    // 先完成焦点切换，短暂缓冲后再更新 live region，避免焦点播报抢断状态朗读
+    function announceAfterFocus(message, isError = false, delayMs = 120) {
+      if (announceTimer) clearTimeout(announceTimer);
+      announceTimer = setTimeout(() => {
+        announceTimer = null;
+        updateStatus(message, isError);
+      }, delayMs);
+    }
+
+    function isRollBtnBusy() {
+      return !gameStarted || isAnimating || manualValidationActive;
+    }
+
+    // 动画与手动选格期间仅切换视觉忙碌样式，绝不在持有焦点的按钮上反复改写 aria-disabled，避免空格抬起时触发读屏抢断
+    function setRollBtnBusy(busy, isGameOver = false) {
+      rollDiceBtn.classList.toggle('is-busy', busy || isGameOver);
+      if (isGameOver) {
+        rollDiceBtn.setAttribute('aria-disabled', 'true');
+      } else {
+        rollDiceBtn.removeAttribute('aria-disabled');
+      }
+    }
+
+    function updateModeToggleLabel() {
+      const isManual = selectedDiceMode === 'manual';
+      modeToggleBtn.textContent = isManual ? t('btnModeManual') : t('btnModeAuto');
+      modeToggleBtn.setAttribute('aria-label', isManual ? t('btnModeManualAria') : t('btnModeAutoAria'));
+    }
+
+    function readPositions() {
+      AudioManager.playSfx('uiConfirm');
+      const key = finalChancePending ? 'statusReadPosFinalChance' : 'statusReadPosFair';
+      updateStatus(t(key, {
+        round: roundNumber,
+        p1: positions[1],
+        p2: positions[2],
+        turnColor: currentPlayer === 1 ? t('p1Color') : t('p2Color')
+      }));
+    }
+
+    // ================= 3D 骰子动画 =================
+    const faceRotations = {
+      1: { rx: 0, ry: 0 },
+      2: { rx: 0, ry: -90 },
+      3: { rx: -90, ry: 0 },
+      4: { rx: 90, ry: 0 },
+      5: { rx: 0, ry: 90 },
+      6: { rx: 0, ry: 180 }
+    };
+
+    function setDiceVisual(value, animate = true) {
+      lastRollValue = value;
+      diceEl.textContent = value ? t('diceValue', { n: value }) : t('diceWaiting');
+      if (!value) {
+        diceCube.classList.remove('rolling');
+        diceScene.classList.remove('is-rolling');
+        diceCube.style.transform = 'rotateX(-18deg) rotateY(22deg)';
+        return;
+      }
+
+      const target = faceRotations[value];
+      if (!animate || prefersReducedMotion()) {
+        diceCube.classList.remove('rolling');
+        diceScene.classList.remove('is-rolling');
+        diceCube.style.transform = `rotateX(${target.rx}deg) rotateY(${target.ry}deg)`;
+        return;
+      }
+
+      cubeSpinTurns += 1;
+      const extraX = 360 * cubeSpinTurns;
+      const extraY = 360 * cubeSpinTurns;
+      diceScene.classList.add('is-rolling');
+      diceCube.classList.add('rolling');
+      diceCube.style.transform = `translateY(-14px) scale(1.08) rotateX(${target.rx + extraX - 24}deg) rotateY(${target.ry + extraY + 28}deg)`;
+      setTimeout(() => {
+        diceScene.classList.remove('is-rolling');
+        diceCube.style.transform = `translateY(0px) scale(1) rotateX(${target.rx + extraX - 10}deg) rotateY(${target.ry + extraY + 14}deg)`;
+      }, 360);
+    }
+
+    // ================= 粒子特效（攀梯微光 / 胜利礼花） =================
+    let fxParticles = [];
+    let fxRaf = null;
+
+    function spawnFxParticles(x, y, count, colors, speedScale = 1) {
+      if (prefersReducedMotion()) return;
+      for (let i = 0; i < count; i++) {
+        const ang = Math.random() * Math.PI * 2;
+        const spd = (1.2 + Math.random() * 3.8) * speedScale;
+        fxParticles.push({
+          x,
+          y,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd - 1.2 * speedScale,
+          size: 3 + Math.random() * 4.5,
+          alpha: 1,
+          decay: 0.016 + Math.random() * 0.014,
+          color: colors[i % colors.length]
+        });
+      }
+      if (!fxRaf) fxRaf = requestAnimationFrame(tickFx);
+    }
+
+    function tickFx() {
+      fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+      fxParticles = fxParticles.filter(p => p.alpha > 0.02);
+      for (const p of fxParticles) {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.08;
+        p.alpha -= p.decay;
+        fxCtx.save();
+        fxCtx.globalAlpha = Math.max(0, p.alpha);
+        fxCtx.fillStyle = p.color;
+        fxCtx.beginPath();
+        fxCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        fxCtx.fill();
+        fxCtx.restore();
+      }
+      if (fxParticles.length > 0) {
+        fxRaf = requestAnimationFrame(tickFx);
+      } else {
+        fxRaf = null;
+        fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+      }
+    }
+
+    function launchWinCelebration() {
+      if (prefersReducedMotion()) return;
+      const endPt = getCellCenter(100);
+      const colors = ['#f3d282', '#d4a448', '#229a82', '#d85648', '#fff5db'];
+      spawnFxParticles(endPt.x, endPt.y, 46, colors, 2.2);
+      setTimeout(() => spawnFxParticles(640, 420, 38, colors, 2.0), 260);
+      setTimeout(() => spawnFxParticles(420, 340, 28, colors, 1.8), 540);
+      setTimeout(() => spawnFxParticles(860, 340, 28, colors, 1.8), 720);
+    }
+
+    // ================= 分步沉浸棋子动画 =================
+    function sleep(ms) {
+      return new Promise(resolve => setTimeout(resolve, ms));
+    }
+
+    function createFloatingPawn(player, cellNum) {
+      pawnOverlay.innerHTML = '';
+      const staticToken = document.getElementById(`static-token-p${player}`);
+      if (staticToken) staticToken.classList.add('is-moving-hidden');
+
+      const wrap = document.createElement('div');
+      wrap.className = 'animated-pawn';
+      const shadow = document.createElement('div');
+      shadow.className = 'pawn-shadow';
+      const tok = document.createElement('span');
+      tok.className = `player-token player${player}`;
+      wrap.appendChild(shadow);
+      wrap.appendChild(tok);
+
+      const pos = getCellPercent(cellNum);
+      wrap.style.left = `${pos.leftPct}%`;
+      wrap.style.top = `${pos.topPct}%`;
+      pawnOverlay.appendChild(wrap);
+      return { wrap, shadow, tok };
+    }
+
+    function clearFloatingPawn(player) {
+      pawnOverlay.innerHTML = '';
+      const staticToken = document.getElementById(`static-token-p${player}`);
+      if (staticToken) staticToken.classList.remove('is-moving-hidden');
+      for (let i = 1; i <= 100; i++) {
+        const td = document.getElementById(`cell-${i}`);
+        if (td) td.classList.remove('step-trail');
+      }
+      if (activeHighlight) {
+        activeHighlight = null;
+        drawConnections();
+      }
+    }
+
+    function animateArcStep(pawnObj, fromPct, toPct, durationMs, seq) {
+      return new Promise(resolve => {
+        if (seq !== animationSeq) return resolve(false);
+        const start = performance.now();
+        function frame(now) {
+          if (seq !== animationSeq) return resolve(false);
+          const t = Math.min(1, (now - start) / durationMs);
+          const ease = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+          const lx = fromPct.leftPct + (toPct.leftPct - fromPct.leftPct) * ease;
+          const ly = fromPct.topPct + (toPct.topPct - fromPct.topPct) * ease;
+          const lift = Math.sin(t * Math.PI) * 16;
+          const scale = 1 + Math.sin(t * Math.PI) * 0.16;
+
+          pawnObj.wrap.style.left = `${lx}%`;
+          pawnObj.wrap.style.top = `${ly}%`;
+          pawnObj.tok.style.transform = `translateY(${-lift}px) scale(${scale})`;
+          pawnObj.shadow.style.transform = `translateX(-50%) scale(${1 - Math.sin(t * Math.PI) * 0.32})`;
+          pawnObj.shadow.style.opacity = String(0.45 - Math.sin(t * Math.PI) * 0.22);
+
+          if (t < 1) {
+            requestAnimationFrame(frame);
+          } else {
+            pawnObj.tok.style.transform = 'translateY(0) scale(1)';
+            pawnObj.shadow.style.transform = 'translateX(-50%) scale(1)';
+            pawnObj.shadow.style.opacity = '0.42';
+            resolve(true);
+          }
+        }
+        requestAnimationFrame(frame);
+      });
+    }
+
+    function animateSpecialPath(pawnObj, type, fromNum, toNum, durationMs, seq) {
+      return new Promise(resolve => {
+        if (seq !== animationSeq) return resolve(false);
+        const start = performance.now();
+        const sCanvas = getCellCenter(fromNum);
+        const eCanvas = getCellCenter(toNum);
+        let lastSparkTime = 0;
+
+        function frame(now) {
+          if (seq !== animationSeq) return resolve(false);
+          const t = Math.min(1, (now - start) / durationMs);
+          const ease = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+
+          let pt;
+          if (type === 'snake') {
+            pt = getSnakePathPoint(fromNum, ease);
+          } else {
+            pt = {
+              x: sCanvas.x + (eCanvas.x - sCanvas.x) * ease,
+              y: sCanvas.y + (eCanvas.y - sCanvas.y) * ease
+            };
+          }
+
+          pawnObj.wrap.style.left = `${(pt.x / 1280) * 100}%`;
+          pawnObj.wrap.style.top = `${(pt.y / 1280) * 100}%`;
+
+          if (type === 'ladder') {
+            const rungBob = Math.abs(Math.sin(t * Math.PI * 5)) * 7;
+            pawnObj.tok.style.transform = `translateY(${-rungBob}px) scale(1.1)`;
+            if (now - lastSparkTime > 120) {
+              lastSparkTime = now;
+              spawnFxParticles(pt.x, pt.y, 4, ['#f3d282', '#9fe0cb'], 0.6);
+            }
+          } else {
+            const tilt = Math.sin(t * Math.PI * 4) * 10;
+            pawnObj.tok.style.transform = `rotate(${tilt}deg) scale(1.05)`;
+          }
+
+          if (t < 1) {
+            requestAnimationFrame(frame);
+          } else {
+            pawnObj.tok.style.transform = 'none';
+            resolve(true);
+          }
+        }
+        requestAnimationFrame(frame);
+      });
+    }
+
+    function computeTurnPlan(startPos, roll) {
+      const steps = [];
+      let cur = startPos;
+      let dir = 1;
+      let bounced = false;
+      for (let i = 0; i < roll; i++) {
+        if (cur === 100) {
+          dir = -1;
+          bounced = true;
+        }
+        cur += dir;
+        steps.push(cur);
+      }
+      const landPos = cur;
+      let specialType = null;
+      let finalPos = landPos;
+      if (Object.prototype.hasOwnProperty.call(snakesAndLadders, landPos)) {
+        finalPos = snakesAndLadders[landPos];
+        specialType = finalPos > landPos ? 'ladder' : 'snake';
+      }
+      return { startPos, roll, steps, landPos, bounced, specialType, finalPos };
+    }
+
+    async function executeTurnSequence(player, plan, opts = {}) {
+      const seq = ++animationSeq;
+      isAnimating = true;
+      setRollBtnBusy(true);
+      const reduced = prefersReducedMotion();
+      const colorName = player === 1 ? t('p1Color') : t('p2Color');
+      const nextColor = player === 1 ? t('p2Color') : t('p1Color');
+
+      // 1. 骰子投掷动画与点数播报（保持焦点稳定在 rollDiceBtn，绝不重新夺焦抢断读屏）
+      if (!opts.skipDiceRoll) {
+        AudioManager.playSfx('diceRoll');
+        setDiceVisual(plan.roll, true);
+        await sleep(reduced ? 120 : 680);
+        if (seq !== animationSeq) return;
+      }
+
+      updateStatus(t('statusRolled', { prefix: opts.prefix || '', color: colorName, roll: plan.roll }));
+      await sleep(reduced ? 160 : 520);
+      if (seq !== animationSeq) return;
+
+      // 2. 棋子逐格跳动
+      const pawnObj = createFloatingPawn(player, plan.startPos);
+      let prevPos = plan.startPos;
+      let bounceAnnounced = false;
+
+      for (let i = 0; i < plan.steps.length; i++) {
+        if (seq !== animationSeq) return;
+        const nextPos = plan.steps[i];
+        const fromPct = getCellPercent(prevPos);
+        const toPct = getCellPercent(nextPos);
+        const stepDur = reduced ? 35 : 225;
+
+        await animateArcStep(pawnObj, fromPct, toPct, stepDur, seq);
+        if (seq !== animationSeq) return;
+
+        const cellTd = document.getElementById(`cell-${nextPos}`);
+        if (cellTd) cellTd.classList.add('step-trail');
+
+        if (nextPos === 100 && i < plan.steps.length - 1) {
+          AudioManager.playSfx('bounce');
+          if (!bounceAnnounced) {
+            bounceAnnounced = true;
+            updateStatus(t('statusBounce'));
+          }
+        } else {
+          AudioManager.playSfx('pieceStep', { rate: 0.94 + Math.random() * 0.12 });
+        }
+        prevPos = nextPos;
+        await sleep(reduced ? 20 : 40);
+      }
+
+      // 3. 梯子或蛇专属路径演出（先播报触发，再沿路径移动）
+      if (plan.specialType === 'ladder') {
+        activeHighlight = { from: plan.landPos, to: plan.finalPos, type: 'ladder' };
+        drawConnections();
+        updateStatus(t('statusLadderClimb', { from: plan.landPos, to: plan.finalPos }));
+        AudioManager.playSfx('ladderClimb');
+        await sleep(reduced ? 120 : 320);
+        if (seq !== animationSeq) return;
+        await animateSpecialPath(pawnObj, 'ladder', plan.landPos, plan.finalPos, reduced ? 120 : 920, seq);
+        if (seq !== animationSeq) return;
+      } else if (plan.specialType === 'snake') {
+        activeHighlight = { from: plan.landPos, to: plan.finalPos, type: 'snake' };
+        drawConnections();
+        updateStatus(t('statusSnakeSlide', { from: plan.landPos, to: plan.finalPos }));
+        AudioManager.playSfx('snakeSlide');
+        await sleep(reduced ? 120 : 320);
+        if (seq !== animationSeq) return;
+        await animateSpecialPath(pawnObj, 'snake', plan.landPos, plan.finalPos, reduced ? 120 : 950, seq);
+        if (seq !== animationSeq) return;
+      }
+
+      // 4. 最终落位、更新语义与同轮公平终局判定（绝不在此调用 .focus()，保证读屏完整播报不被按钮焦点抢断）
+      clearFloatingPawn(player);
+      positions[player] = plan.finalPos;
+      isAnimating = false;
+
+      if (finalChancePending) {
+        // 后手方完成了同轮最后一次补掷机会
+        gameStarted = false;
+        finalChancePending = false;
+        setRollBtnBusy(true, true);
+        if (plan.finalPos === 100) {
+          gameResult = 'draw';
+          updatePositions();
+          AudioManager.playSfx('winFanfare');
+          launchWinCelebration();
+          updateStatus(t('statusDraw', { secondColor: colorName, roll: plan.roll, round: roundNumber }));
+        } else {
+          const winnerColor = firstPlayer === 1 ? t('p1Color') : t('p2Color');
+          gameResult = firstPlayer === 1 ? 'p1' : 'p2';
+          updatePositions();
+          AudioManager.playSfx('winFanfare');
+          launchWinCelebration();
+          updateStatus(t('statusWinAfterFinalChance', {
+            secondColor: colorName,
+            pos: plan.finalPos,
+            winnerColor,
+            round: roundNumber
+          }));
+        }
+        return;
+      }
+
+      if (plan.finalPos === 100) {
+        if (player === firstPlayer) {
+          // 先手抵达 100，给后手同轮最后一次公平补掷机会
+          finalChancePending = true;
+          currentPlayer = secondPlayer;
+          updatePositions();
+          setRollBtnBusy(false);
+          AudioManager.playSfx('gameStart');
+          updateStatus(t('statusFirstReached100', {
+            color: colorName,
+            roll: plan.roll,
+            round: roundNumber,
+            secondColor: nextColor
+          }));
+          return;
+        }
+        // 后手抵达 100，双方已掷满同等轮次，直接获胜
+        gameStarted = false;
+        setRollBtnBusy(true, true);
+        gameResult = player === 1 ? 'p1' : 'p2';
+        updatePositions();
+        AudioManager.playSfx('winFanfare');
+        launchWinCelebration();
+        updateStatus(t('statusWinRound', { color: colorName, roll: plan.roll, round: roundNumber }));
+        return;
+      }
+
+      if (player === secondPlayer) {
+        roundNumber += 1;
+      }
+      currentPlayer = player === 1 ? 2 : 1;
+      updatePositions();
+      setRollBtnBusy(false);
+
+      const endKey = (plan.bounced && !plan.specialType) ? 'statusTurnEndBounced' : 'statusTurnEnd';
+      updateStatus(t(endKey, { color: colorName, pos: plan.finalPos, nextColor }));
+    }
+
+    // ================= 游戏流程控制 =================
+    function newGame() {
+      animationSeq++;
+      isAnimating = false;
+      clearCellClickValidation();
+      clearFloatingPawn(1);
+      clearFloatingPawn(2);
+      pendingManualMove = null;
+      selectedDiceMode = 'auto';
+      updateModeToggleLabel();
+
+      // 首局随机先手，后续每局严格交替先手，确保长期机会绝对均等
+      if (gamesPlayed === 0) {
+        firstPlayer = pickFairBit() ? 1 : 2;
+      } else {
+        firstPlayer = firstPlayer === 1 ? 2 : 1;
+      }
+      gamesPlayed += 1;
+      secondPlayer = firstPlayer === 1 ? 2 : 1;
+      currentPlayer = firstPlayer;
+      roundNumber = 1;
+      finalChancePending = false;
+      gameResult = null;
+      positions = { 1: 1, 2: 1 };
+      gameStarted = true;
+      setRollBtnBusy(false);
+      setDiceVisual(null, false);
+      createBoard();
+      updatePositions();
+
+      const firstColor = firstPlayer === 1 ? t('p1Color') : t('p2Color');
+      AudioManager.playSfx('gameStart');
+      AudioManager.startBgmIfNeeded();
+      rollDiceBtn.focus();
+      announceAfterFocus(t('statusGameStartFair', { firstColor }));
+    }
+
+    function rollDice() {
+      if (!gameStarted || isAnimating || manualValidationActive) return;
+      AudioManager.init();
+      const roll = rollFairDie();
+      const plan = computeTurnPlan(positions[currentPlayer], roll);
+      executeTurnSequence(currentPlayer, plan);
+    }
+
+    // ================= 模式选择与手动掷骰（修复监听解绑与提示逻辑） =================
+    function openModeSelection() {
+      modeModal.style.display = 'flex';
+      autoModeBtn.focus();
+      announceAfterFocus(t('statusChooseMode'));
+    }
+
+    function closeModals(restoreFocus = true) {
+      modeModal.style.display = 'none';
+      diceInputModal.style.display = 'none';
+      if (restoreFocus) {
+        rollDiceBtn.focus();
+      }
+    }
+
+    function handleCellClick(e) {
+      const num = parseInt(e.currentTarget.dataset.cellNum, 10);
+      validatePosition(num);
+    }
+
+    function handleCellKeydown(e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        const num = parseInt(e.currentTarget.dataset.cellNum, 10);
+        validatePosition(num);
+      }
+    }
+
+    function enableCellClickValidation() {
+      manualValidationActive = true;
+      setRollBtnBusy(true);
+      for (let i = 1; i <= 100; i++) {
+        const cell = document.getElementById(`cell-${i}`);
+        if (!cell) continue;
+        cell.classList.add('cell-interactive');
+        cell.addEventListener('click', handleCellClick);
+        cell.addEventListener('keydown', handleCellKeydown);
+      }
+    }
+
+    function clearCellClickValidation() {
+      manualValidationActive = false;
+      for (let i = 1; i <= 100; i++) {
+        const cell = document.getElementById(`cell-${i}`);
+        if (!cell) continue;
+        cell.classList.remove('cell-interactive');
+        cell.removeEventListener('click', handleCellClick);
+        cell.removeEventListener('keydown', handleCellKeydown);
+      }
+    }
+
+    function validatePosition(selectedPosition) {
+      if (!pendingManualMove) return;
+      const move = pendingManualMove;
+      clearCellClickValidation();
+
+      if (selectedPosition === move.finalPos) {
+        pendingManualMove = null;
+        AudioManager.playSfx('uiConfirm');
+        rollDiceBtn.focus();
+        setTimeout(() => {
+          executeTurnSequence(currentPlayer, move, { skipDiceRoll: true, prefix: t('statusManualCorrectPrefix') });
+        }, 80);
+      } else {
+        const expected = move.finalPos;
+        pendingManualMove = null;
+        AudioManager.playSfx('uiError');
+        setRollBtnBusy(false);
+        rollDiceBtn.focus();
+        announceAfterFocus(t('statusManualWrong', { expected }), true);
+      }
+    }
+
+    // ================= 事件绑定 =================
+    startGameBtn.addEventListener('click', () => {
+      AudioManager.init();
+      startPage.style.display = 'none';
+      gamePage.style.display = 'block';
+      newGame();
+      requestAnimationFrame(() => drawConnections());
+    });
+
+    newGameBtn.addEventListener('click', () => {
+      AudioManager.init();
+      newGame();
+    });
+
+    rollDiceBtn.addEventListener('click', () => {
+      if (!gameStarted || isAnimating || manualValidationActive || isRollBtnBusy()) return;
+      AudioManager.init();
+      if (selectedDiceMode === 'manual') {
+        AudioManager.playSfx('uiConfirm');
+        openDiceInputModal();
+      } else {
+        selectedDiceMode = 'auto';
+        rollDice();
+      }
+    });
+
+    modeToggleBtn.addEventListener('click', () => {
+      if (!gameStarted || isAnimating || manualValidationActive) return;
+      AudioManager.init();
+      AudioManager.playSfx('uiConfirm');
+      openModeSelection();
+    });
+
+    function openDiceInputModal() {
+      diceInputModal.style.display = 'flex';
+      diceInput.value = '';
+      diceInput.focus();
+      announceAfterFocus(t('statusEnterDice'));
+    }
+
+    autoModeBtn.addEventListener('click', () => {
+      AudioManager.playSfx('uiConfirm');
+      selectedDiceMode = 'auto';
+      updateModeToggleLabel();
+      closeModals(true);
+      announceAfterFocus(t('statusSwitchedAuto'));
+    });
+
+    manualModeBtn.addEventListener('click', () => {
+      AudioManager.playSfx('uiConfirm');
+      selectedDiceMode = 'manual';
+      updateModeToggleLabel();
+      closeModals(false);
+      openDiceInputModal();
+    });
+
+    confirmDiceBtn.addEventListener('click', () => {
+      const value = parseInt(diceInput.value, 10);
+      if (isNaN(value) || value < 1 || value > 6) {
+        AudioManager.playSfx('uiError');
+        diceInput.focus();
+        announceAfterFocus(t('statusInvalidDice'), true);
+        return;
+      }
+
+      const plan = computeTurnPlan(positions[currentPlayer], value);
+      pendingManualMove = plan;
+      closeModals(false);
+      AudioManager.playSfx('diceRoll');
+      setDiceVisual(value, true);
+
+      let routeHint = '';
+      if (plan.specialType === 'ladder') {
+        routeHint = t('statusManualLadderHint', { land: plan.landPos, target: plan.finalPos });
+      } else if (plan.specialType === 'snake') {
+        routeHint = t('statusManualSnakeHint', { land: plan.landPos, target: plan.finalPos });
+      } else if (plan.bounced) {
+        routeHint = t('statusManualBounceHint', { target: plan.finalPos });
+      }
+
+      const currentCell = document.getElementById(`cell-${positions[currentPlayer]}`);
+      if (currentCell) currentCell.focus();
+      enableCellClickValidation();
+      announceAfterFocus(t('statusManualPrompt', {
+        roll: value,
+        cur: positions[currentPlayer],
+        target: plan.finalPos,
+        hint: routeHint
+      }));
+    });
+
+    cancelDiceBtn.addEventListener('click', () => {
+      AudioManager.playSfx('uiConfirm');
+      closeModals(true);
+      announceAfterFocus(t('statusCancelInput', { color: currentPlayer === 1 ? t('p1Color') : t('p2Color') }));
+    });
+
+    diceInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        confirmDiceBtn.click();
+      }
+    });
+
+    readPositionsBtn.addEventListener('click', readPositions);
+    sfxToggleBtn.addEventListener('click', () => { AudioManager.init(); AudioManager.toggleSfx(); });
+    bgmToggleBtn.addEventListener('click', () => { AudioManager.init(); AudioManager.toggleBgm(); });
+    if (startLangSelect) startLangSelect.addEventListener('change', (e) => applyLanguage(e.target.value, false));
+    if (gameLangSelect) gameLangSelect.addEventListener('change', (e) => applyLanguage(e.target.value, true));
+
+    // 全局快捷键支持
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (modeModal.style.display === 'flex' || diceInputModal.style.display === 'flex') {
+          e.preventDefault();
+          closeModals(true);
+          announceAfterFocus(t('statusModalClosed'));
+          return;
+        }
+      }
+
+      if (startPage.style.display !== 'none' && (e.key === 'Enter' || e.key === ' ')) {
+        if (document.activeElement !== startGameBtn && document.activeElement !== startLangSelect) {
+          e.preventDefault();
+          startGameBtn.click();
+          return;
+        }
+      }
+
+      if (e.altKey) {
+        const k = e.key.toLowerCase();
+        if (k === 'p') {
+          e.preventDefault();
+          readPositions();
+        } else if (k === 'r') {
+          e.preventDefault();
+          if (gameStarted && !isRollBtnBusy()) rollDiceBtn.focus();
+        } else if (k === 'm') {
+          e.preventDefault();
+          AudioManager.init();
+          AudioManager.toggleSfx();
+        } else if (k === 'b') {
+          e.preventDefault();
+          AudioManager.init();
+          AudioManager.toggleBgm();
+        }
+      }
+    });
+
+    window.addEventListener('load', () => {
+      drawConnections();
+      startPage.focus();
+      AudioManager.startBgmOnEntry();
+    });
+
+    window.addEventListener('pageshow', () => {
+      AudioManager.startBgmOnEntry();
+    });
+
+    window.addEventListener('resize', () => {
+      if (gamePage.style.display !== 'none') {
+        drawConnections();
+      }
+    });
+
+    // ================= 测试与诊断接口 =================
+    window.render_game_to_text = function() {
+      return JSON.stringify({
+        lang: currentLang,
+        dir: document.documentElement.dir,
+        gameStarted,
+        gamesPlayed,
+        firstPlayer,
+        secondPlayer,
+        currentPlayer,
+        roundNumber,
+        finalChancePending,
+        gameResult,
+        positions,
+        lastRoll: lastRollValue,
+        status: statusEl.textContent.replace(/\u200B/g, ''),
+        isAnimating,
+        selectedDiceMode
+      });
+    };
+
+    window.advanceTime = function(_ms) {};
+
+    window.__AUDIO_DIAGNOSTICS__ = function() {
+      return AudioManager.getDiagnostics();
+    };
+
+    window.__I18N_SET_LANG__ = function(code, announce = false) {
+      applyLanguage(code, announce);
+      return currentLang;
+    };
+
+    // 页面解析到这里立即应用语言并尝试起始页自动播音（不等待外部慢事件）
+    applyLanguage(detectInitialLanguage(), false);
+    AudioManager.startBgmOnEntry();
+  </script>
+</body>
+</html>
