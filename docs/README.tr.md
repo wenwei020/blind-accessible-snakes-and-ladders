@@ -33,7 +33,7 @@ Net ekran okuyucu seslendirmesi, gerçekçi akustik efektler ve adil kurallar ö
 
 ## Adil Oyun Kuralları
 
-- Çakışmasız **8 merdiven ve 6 yılan** (~21 tur ortalama).
+- Çakışmasız **8 merdiven ve 6 yılan** (~24 tur ortalama).
 - `crypto.getRandomValues` ile adil zar ve değişen ilk hamle hakkı.
 - **Eşitleme zarı:** İlk başlayan 100'e ulaşırsa ikinci oyuncuya aynı turda beraberlik hakkı verilir.
 - **100'de tam bitiş ve geri sekme.**

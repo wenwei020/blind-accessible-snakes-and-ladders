@@ -33,7 +33,7 @@ Heldere schermlezer-ondersteuning, warme akoestiek en eerlijke spelregels staan 
 
 ## Eerlijke Spelregels
 
-- **8 ladders en 6 slangen** zonder kruisingen (~21 rondes gemiddeld).
+- **8 ladders en 6 slangen** zonder kruisingen (~24 rondes gemiddeld).
 - **Eerlijke dobbelsteen (`crypto.getRandomValues`)** en afwisselende startspeler.
 - **Gelijkmakende laatste worp:** Haalt speler 1 eerst 100, dan krijgt speler 2 nog één eerlijke kans in dezelfde ronde.
 - **Precies op 100 finishen** of terugkaatsen.

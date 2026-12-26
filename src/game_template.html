@@ -1670,7 +1670,7 @@
       }
     }
 
-    // ================= 蛇与梯子配置（8 梯 6 蛇均衡零交叉布局，平均约 20 轮，大幅降低超长拖沓） =================
+    // ================= 蛇与梯子配置（8 梯 6 蛇均衡零交叉布局，平均约 24 轮，含 97 格终点折返蛇头） =================
     const snakesAndLadders = {
       // 8 条梯子 (起点 -> 终点)
       3: 38,
@@ -1681,13 +1681,13 @@
       51: 71,
       62: 81,
       76: 96,
-      // 6 条蛇 (蛇头 -> 蛇尾，避开 97-99 终点陷阱)
+      // 6 条蛇 (蛇头 -> 蛇尾，97 格设终点折返蛇头增加刺激感)
       36: 17,
       48: 28,
       59: 39,
       67: 47,
       88: 69,
-      94: 75
+      97: 78
     };
 
     const ladderEnds = {};
@@ -2124,8 +2124,23 @@
       const uy = dy / dist;
       const nx = -uy;
       const ny = ux;
+      const baseAmp = Math.min(84, Math.max(36, dist * 0.23));
+
+      // 第 6 条蛇 (97 -> 78) 向左侧 83 格方向弧弯，避免视觉上压过 44 -> 84 梯子顶端
+      if (index === 5) {
+        const cp1 = {
+          x: s.x + dx * 0.28 + nx * baseAmp * 1.05,
+          y: s.y + dy * 0.28 + ny * baseAmp * 1.05
+        };
+        const cp2 = {
+          x: s.x + dx * 0.72 + nx * baseAmp * 0.28,
+          y: s.y + dy * 0.72 + ny * baseAmp * 0.28
+        };
+        return { cp1, cp2 };
+      }
+
       const dir = index % 2 === 0 ? 1 : -1;
-      const amp = Math.min(84, Math.max(36, dist * 0.23)) * dir;
+      const amp = baseAmp * dir;
 
       const cp1 = {
         x: s.x + dx * 0.30 + nx * amp,

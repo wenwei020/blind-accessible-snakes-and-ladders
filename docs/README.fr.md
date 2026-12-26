@@ -33,7 +33,7 @@ La clarté vocale, des bruitages acoustiques chaleureux et l'équité des tours 
 
 ## Règles & Équité
 
-- **8 échelles et 6 serpents** sans croisement (~21 manches en moyenne).
+- **8 échelles et 6 serpents** sans croisement (~24 manches en moyenne).
 - **Dé équitable (`crypto.getRandomValues`)** et alternance du premier joueur.
 - **Lancer égalisateur :** Si le premier joueur atteint 100, le second dispose d'un ultime tour dans la même manche.
 - **Rebond à 100 :** Un dépassement fait reculer d'autant, où échelles et serpents restent actifs.

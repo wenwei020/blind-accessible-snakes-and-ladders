@@ -33,7 +33,7 @@ Priorizamos narração limpa no leitor de tela, som acústico acolhedor e partid
 
 ## Regras e Equilíbrio
 
-- **8 escadas e 6 cobras** sem cruzamentos (~21 rodadas em média).
+- **8 escadas e 6 cobras** sem cruzamentos (~24 rodadas em média).
 - **Dado criptograficamente justo (`crypto.getRandomValues`)** e alternância do jogador inicial.
 - **Jogada igualadora:** Quem joga em segundo ganha uma chance de empate na mesma rodada se o primeiro chegar a 100.
 - **Chegada exata e rebote:** Passar de 100 faz voltar as casas extras; escadas e cobras ali continuam valendo.

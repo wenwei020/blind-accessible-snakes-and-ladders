@@ -33,7 +33,7 @@ Screenreader-Klarheit, angenehme Akustik und faire Züge stehen im Mittelpunkt, 
 
 ## Spielregeln & Fairness
 
-- **8 Leitern und 6 Schlangen** ohne sich kreuzende Pfade (~21 Runden im Schnitt).
+- **8 Leitern und 6 Schlangen** ohne sich kreuzende Pfade (~24 Runden im Schnitt).
 - **Kryptografisch fairer Zufall (`crypto.getRandomValues`)** und fairer Wechsel des Startspielers.
 - **Ausgleichswurf:** Erreicht Spieler 1 die 100 zuerst, hat Spieler 2 einen Ausgleichswurf in derselben Runde (Unentschieden möglich).
 - **Exakter Sieg & Rückprall:** Überschießen prallt von 100 zurück; dortige Leitern oder Schlangen zählen mit.

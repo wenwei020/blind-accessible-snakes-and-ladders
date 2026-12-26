@@ -33,7 +33,7 @@ Trò chơi ưu tiên âm thanh mộc mạc dễ nghe, đọc màn hình rành m�
 
 ## Luật chơi công bằng
 
-- **8 thang và 6 rắn** bố trí cân đối (~21 lượt trung bình).
+- **8 thang và 6 rắn** bố trí cân đối (~24 lượt trung bình).
 - **Xúc xắc ngẫu nhiên công bằng (`crypto.getRandomValues`)** và luân phiên lượt đi đầu.
 - **Lượt gỡ hòa công bằng:** Khi người đi trước tới 100, người đi sau còn một lượt gỡ trong cùng vòng.
 - **Đúng ô 100 mới thắng:** Vượt quá sẽ dội ngược lại.

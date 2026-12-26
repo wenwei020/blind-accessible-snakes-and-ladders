@@ -36,10 +36,10 @@ Tested for smooth spoken narration and predictable keyboard navigation:
 
 ## Gameplay & Fairness
 
-- **Balanced Classic Board:** 100 squares featuring **8 ladders** and **6 snakes** with zero crossed/ambiguous paths, tuned for ~21 average rounds per match.
+- **Balanced Classic Board:** 100 squares featuring **8 ladders** and **6 snakes** with zero crossed/ambiguous paths, tuned for ~24 average rounds per match.
 - **Cryptographically Fair Dice & Turn Order:** Uses `crypto.getRandomValues` rejection sampling for unbiased 1–6 dice rolls and fairly alternates who takes the opening turn between games.
 - **Equalizing Final Roll:** Reaching square `100` first as Player 1 grants Player 2 one fair equalizing roll in the same round; if both finish on the same round, the game celebrates a friendly draw.
-- **Bounce-Back Rule:** Exact rolls win on square `100`; overshooting bounces back cleanly, and landing on a ladder or snake after a bounce still counts!
+- **Bounce-Back Rule:** Exact rolls win on square `100`; overshooting bounces back cleanly, and landing on a ladder or snake after a bounce—including the dramatic snake head on square `97` (`97 → 78`)—still counts!
 - **Play Modes:** Two-player local hotseat (play together at one keyboard/screen) or Player vs. Computer, plus Auto Dice or Manual 1–6 Dice input.
 
 ---

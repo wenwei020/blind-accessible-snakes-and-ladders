@@ -33,7 +33,7 @@ La claridad del lector de pantalla, la calidez acústica y las reglas justas van
 
 ## Reglas y Equidad
 
-- **8 escaleras y 6 serpientes** sin cruces (~21 rondas de media).
+- **8 escaleras y 6 serpientes** sin cruces (~24 rondas de media).
 - **Dado justo (`crypto.getRandomValues`)** y alternancia equitativa del primer turno.
 - **Tiro igualador:** Si el primer jugador llega a 100, el segundo conserva un tiro en la misma ronda para empatar.
 - **Meta exacta y rebote:** Al pasar de 100 rebotas hacia atrás y siguen contando escaleras y serpientes.
